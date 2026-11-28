@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:bayitouser/pages/splash_page.dart';
 import 'package:bayitouser/utils/custom_color.dart';
 import 'package:bayitouser/utils/firebase_notification.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -23,6 +26,7 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
 
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
     statusBarColor: CustomColors.secondary,

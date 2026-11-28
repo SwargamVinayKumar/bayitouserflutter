@@ -69,7 +69,7 @@ class VipTicketView extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       seatType != null && seatType!.isNotEmpty
-                          ? "Table $tableNumber · $seatType"
+                          ? "$tableNumber · $seatType"
                           : "Premium Reserved Seating",
                       style: GoogleFonts.poppins(
                         fontSize: 11,

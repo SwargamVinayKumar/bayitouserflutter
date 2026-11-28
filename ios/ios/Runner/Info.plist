@@ -68,6 +68,8 @@
 	<string>Main</string>
 	<key>UIStatusBarHidden</key>
 	<false/>
+	<key>GMSServicesApiKey</key>
+	<string>AIzaSyDf0aKkhQtwMnkHdjLEAmK7hjajE5T32cU</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

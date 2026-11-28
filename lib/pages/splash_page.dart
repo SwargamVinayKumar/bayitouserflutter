@@ -33,21 +33,16 @@ class _SplashPageState extends State<SplashPage> {
         AuthUtils.getAppVersion().then((version) => authViewModel.validateVersion(ValidateVersionRequestModel(version: version)));
       },
       child: Scaffold(
-        backgroundColor: CustomColors.secondary,
+        backgroundColor: CustomColors.primary,
         body: Center(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Spacer(),
-              Image.asset(
-                'assets/images/bayitoLogo.png',
-                fit: BoxFit.cover,
-                height: 200, // Added explicit height/width for faster layout
-                width: 200,
-              ),
+              Image.asset("assets/images/bayitoLogo2.png",width: 200,height: 100,),
               const Spacer(),
-              const SizedBox(width: 20,height: 20,child: CircularProgressIndicator(color: CustomColors.white,strokeWidth: 0.5,)),
+              const SizedBox(width: 20,height: 20,child: CircularProgressIndicator(color: CustomColors.secondary,strokeWidth: 1,)),
               const SizedBox(width: 20,height: 20)
             ],
           ),

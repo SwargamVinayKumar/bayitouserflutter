@@ -87,11 +87,7 @@ class _SignInPageState extends State<SignInPage> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                const CircleAvatar(
-                  radius: 80,
-                  backgroundImage: AssetImage("assets/images/bayitoLogo.jpeg"),
-                  backgroundColor: Colors.transparent,
-                ),
+                Image.asset("assets/images/bayitoLogo2.png",width: 200,height: 100,),
                 const SizedBox(height: 30),
                 CustomTextFieldComponent(
                   hintText: "Email/MobileNumber",
@@ -260,7 +256,7 @@ class _SignInPageState extends State<SignInPage> {
                 RichText(
                   text: TextSpan(
                     text: "Don't have an account? ",
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                       color: CustomColors.darkBlack,
@@ -269,9 +265,9 @@ class _SignInPageState extends State<SignInPage> {
                       WidgetSpan(
                         child: GestureDetector(
                           onTap: () {
-                            Get.offAll(() => const SignUpPage());
+                            Get.to(() => const SignUpPage());
                           },
-                          child: Text(
+                          child: const Text(
                             "Sign Up",
                             style: TextStyle(
                               color: CustomColors.secondary,

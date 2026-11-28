@@ -39,7 +39,7 @@ class _RegisterUserPageState extends State<RegisterUserPage> {
       lastDate: DateTime.now(),
     );
     if (picked != null) {
-      authViewModel.dobController.text = DateFormat('yyyy-MM-dd').format(picked);
+      authViewModel.dobController.text = DateFormat('dd-MM-yyyy').format(picked);
     }
   }
 

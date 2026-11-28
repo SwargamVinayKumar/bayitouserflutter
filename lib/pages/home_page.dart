@@ -128,22 +128,31 @@ class HomePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: double.infinity,
-                  height:
-                  MediaQuery.sizeOf(context).height * 0.12,
-                  decoration: BoxDecoration(
-                    color: CustomColors.secondary,
-                    borderRadius: BorderRadius.circular(20),
+              Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(8),
+              height: MediaQuery.sizeOf(context).height * 0.12,
+              decoration: BoxDecoration(
+                color: CustomColors.primary,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: CustomColors.secondary,width: 0.5),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.15),
+                    blurRadius: 12,
+                    offset: const Offset(0, 6),
+                    spreadRadius: 0,
                   ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Image.asset(
-                      "assets/images/bayitoLogo.png",
-                      fit: BoxFit.contain,
-                    ),
-                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(5),
+                child: Image.asset(
+                  "assets/images/bayitoLogo2.png",
+                  fit: BoxFit.contain,
                 ),
+              ),
+            ),
                 const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment:

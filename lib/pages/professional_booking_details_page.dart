@@ -80,7 +80,7 @@ class _ProfessionalBookingDetailsPageState extends State<ProfessionalBookingDeta
                     _buildInfoCard([
                       _infoRow(Icons.calendar_today, "Date", _formatDate(booking.checkIn ?? "")),
                       _infoRow(Icons.access_time, "Time", "${_formatTime(booking.checkIn ?? "")} - ${_formatTime(booking.checkOut ?? "")}"),
-                      _infoRow(Icons.table_restaurant, "Table", "Table ${booking.tableId?.tableNumber ?? ''} (${booking.tableId?.seatType ?? ''})"),
+                      _infoRow(Icons.table_restaurant, "Table", "${booking.tableId?.tableNumber ?? ''} (${booking.tableId?.seatType ?? ''})"),
                       _infoRow(Icons.vpn_key, "Booking OTP", booking.bookingOTP?.toString() ?? "N/A"),
                     ]),
                     const SizedBox(height: 16),

@@ -1,4 +1,5 @@
 
+import 'package:bayitouser/components/secondary_heading_component.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -162,6 +163,7 @@ class _SignUpPageState extends State<SignUpPage> with CodeAutoFill {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
+                          const SecondaryHeadingComponent(buttonTxt: ""),
                           const SizedBox(height: 40),
                           Obx(() => GestureDetector(
                             onTap: () async {

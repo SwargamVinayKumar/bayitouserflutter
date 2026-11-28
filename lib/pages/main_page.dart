@@ -91,14 +91,14 @@ class _MainPageState extends State<MainPage> {
         }
       },
       child: Scaffold(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Colors.white,
         body: PageView(
           controller: _pageController,
           physics: const NeverScrollableScrollPhysics(),
           children: _pages,
         ),
         bottomNavigationBar: BottomNavigationBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: CustomColors.secondary,        // 👈 inline colour
           type: BottomNavigationBarType.fixed,
           selectedItemColor: CustomColors.white,
           unselectedIconTheme: const IconThemeData(
@@ -110,7 +110,7 @@ class _MainPageState extends State<MainPage> {
               fontSize: 10,
               color: CustomColors.white),
           unselectedLabelStyle: const TextStyle(
-              color: CustomColors.midGray,
+              color: CustomColors.gray,
               fontSize: 10,
               fontWeight: FontWeight.w500),
           items: [
