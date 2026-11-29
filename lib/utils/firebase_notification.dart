@@ -52,6 +52,27 @@ class FireBaseNotification {
       ],
       debug: true,
     );
+
+    // --- PRINT FCM TOKEN FOR TESTING ---
+    try {
+      // On iOS, wait for APNs token to be available before getting FCM token
+      if (Platform.isIOS) {
+        String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+        int retries = 0;
+        while (apnsToken == null && retries < 10) {
+          await Future.delayed(const Duration(milliseconds: 500));
+          apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+          retries++;
+        }
+      }
+
+      String? fcmToken = await FirebaseMessaging.instance.getToken();
+      print("=================================================");
+      print("🔥 FCM TOKEN: $fcmToken");
+      print("=================================================");
+    } catch (e) {
+      print("Error getting FCM token: $e");
+    }
   }
 
   /// Request notification permissions for iOS and Android
