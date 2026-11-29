@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io' show Platform;
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +21,12 @@ class FireBaseNotification {
   /// Initialize Awesome Notifications and Firebase Messaging
   Future<void> initNotifications() async {
     await initAwesomeNotification();
+
+    await _firebaseMessaging.setForegroundNotificationPresentationOptions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
 
     // Set background messaging handler
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
@@ -58,14 +67,49 @@ class FireBaseNotification {
     }
   }
 
+  /// Wait for the APNs token to become available (iOS only).
+  /// Returns true when the token is ready, false otherwise.
+  static Future<bool> _ensureApnsTokenReady({
+    int maxRetries = 10,
+    Duration delay = const Duration(milliseconds: 500),
+  }) async {
+    if (!Platform.isIOS) return true; // Android doesn't need APNs
+
+    String? apnsToken = await _firebaseMessaging.getAPNSToken();
+    int retries = 0;
+
+    while (apnsToken == null && retries < maxRetries) {
+      await Future.delayed(delay);
+      apnsToken = await _firebaseMessaging.getAPNSToken();
+      retries++;
+      print("Waiting for APNs token... attempt ${retries + 1}");
+    }
+
+    if (apnsToken == null) {
+      print("APNs token not available after ${maxRetries + 1} attempts");
+      return false;
+    }
+
+    print("APNs token ready: $apnsToken");
+    return true;
+  }
+
   /// Subscribe user ID to FCM topic
   static Future<void> subscribeToUserTopic(String userId) async {
     try {
-      if (userId.isNotEmpty) {
-        final sanitizedId = userId.replaceAll(RegExp(r'[^a-zA-Z0-9-_.~%]'), '_');
-        await _firebaseMessaging.subscribeToTopic(sanitizedId);
-        print("Subscribed to FCM topic for user: $sanitizedId");
+      if (userId.isEmpty) return;
+
+      final sanitizedId = userId.replaceAll(RegExp(r'[^a-zA-Z0-9-_.~%]'), '_');
+
+      // On iOS, wait for APNs token before subscribing
+      final apnsReady = await _ensureApnsTokenReady();
+      if (!apnsReady) {
+        print("Skipping subscription: APNs token unavailable");
+        return;
       }
+
+      await _firebaseMessaging.subscribeToTopic(sanitizedId);
+      print("Subscribed to FCM topic for user: $sanitizedId");
     } catch (e) {
       print("Error subscribing to user topic: $e");
     }
@@ -74,11 +118,19 @@ class FireBaseNotification {
   /// Unsubscribe user ID from FCM topic
   static Future<void> unsubscribeFromUserTopic(String userId) async {
     try {
-      if (userId.isNotEmpty) {
-        final sanitizedId = userId.replaceAll(RegExp(r'[^a-zA-Z0-9-_.~%]'), '_');
-        await _firebaseMessaging.unsubscribeFromTopic(sanitizedId);
-        print("Unsubscribed from FCM topic for user: $sanitizedId");
+      if (userId.isEmpty) return;
+
+      final sanitizedId = userId.replaceAll(RegExp(r'[^a-zA-Z0-9-_.~%]'), '_');
+
+      // On iOS, wait for APNs token before unsubscribing
+      final apnsReady = await _ensureApnsTokenReady();
+      if (!apnsReady) {
+        print("Skipping unsubscription: APNs token unavailable");
+        return;
       }
+
+      await _firebaseMessaging.unsubscribeFromTopic(sanitizedId);
+      print("Unsubscribed from FCM topic for user: $sanitizedId");
     } catch (e) {
       print("Error unsubscribing from user topic: $e");
     }
@@ -116,7 +168,8 @@ class FireBaseNotification {
           notificationLayout: (imageUrl != null && imageUrl.isNotEmpty)
               ? NotificationLayout.BigPicture
               : NotificationLayout.Default,
-          payload: message.data.map((key, value) => MapEntry(key, value.toString())),
+          payload: message.data
+              .map((key, value) => MapEntry(key, value.toString())),
         ),
       );
     });
