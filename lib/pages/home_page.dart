@@ -130,7 +130,7 @@ class HomePage extends StatelessWidget {
               children: [
               Container(
               width: double.infinity,
-              padding: EdgeInsets.all(8),
+              padding: EdgeInsets.all(12),
               height: MediaQuery.sizeOf(context).height * 0.12,
               decoration: BoxDecoration(
                 color: CustomColors.primary,

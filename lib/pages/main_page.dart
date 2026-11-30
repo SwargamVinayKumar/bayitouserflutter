@@ -130,7 +130,7 @@ class _MainPageState extends State<MainPage> {
               icon: _selectedIndex == 2
                   ? const Icon(Icons.favorite,size: 30)
                   : const Icon(Icons.favorite_border,size: 30),
-              label: 'Favorites',
+              label: 'Favourites',
             ),
             BottomNavigationBarItem(
               icon: _selectedIndex == 3

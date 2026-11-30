@@ -11,7 +11,7 @@ import awesome_notifications
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GMSServices.provideAPIKey("AIzaSyDf0aKkhQtwMnkHdjLEAmK7hjajE5T32cU")
+    GMSServices.provideAPIKey("AIzaSyCF5p283s_mCkkqO8SeuoSblojGpW-xfWw")
     FirebaseApp.configure()
 
     if #available(iOS 10.0, *) {

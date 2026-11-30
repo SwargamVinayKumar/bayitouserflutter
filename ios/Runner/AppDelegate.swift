@@ -12,7 +12,7 @@ import awesome_notifications
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     // 1. Google Maps API key
-    GMSServices.provideAPIKey("AIzaSyDf0aKkhQtwMnkHdjLEAmK7hjajE5T32cU")
+    GMSServices.provideAPIKey("AIzaSyCF5p283s_mCkkqO8SeuoSblojGpW-xfWw")
 
     // 2. Firebase configuration
     FirebaseApp.configure()
