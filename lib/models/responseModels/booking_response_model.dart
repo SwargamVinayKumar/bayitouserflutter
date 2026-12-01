@@ -116,6 +116,7 @@ abstract class BookingModel with _$BookingModel {
   const factory BookingModel({
     @JsonKey(name: '_id') String? id,
     String? status,
+    String? paymentStatus,
     UserModel? userId,
     OutletModel? outletId,
     TableModel? tableId,

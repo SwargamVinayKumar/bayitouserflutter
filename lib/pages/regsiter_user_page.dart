@@ -37,9 +37,10 @@ class _RegisterUserPageState extends State<RegisterUserPage> {
       initialDate: DateTime.now().subtract(const Duration(days: 365 * 18)),
       firstDate: DateTime(1950),
       lastDate: DateTime.now(),
+      locale: const Locale('en', 'GB'),
     );
     if (picked != null) {
-      authViewModel.dobController.text = DateFormat('dd-MM-yyyy').format(picked);
+      authViewModel.dobController.text = DateFormat('dd/MM/yyyy').format(picked);
     }
   }
 

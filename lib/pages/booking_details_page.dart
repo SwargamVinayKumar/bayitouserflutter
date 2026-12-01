@@ -10,10 +10,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'dart:io';
+import 'package:url_launcher/url_launcher.dart';
+import '../components/custom_gradient_button.dart';
 import '../components/rating_and_review_bottom_sheet.dart';
 import '../components/table_seat_item.dart';
 import '../components/vip_ticket_view.dart';
 import '../models/responseModels/booking_response_model.dart';
+import '../utils/snack_bar_extension.dart';
 
 class BookingDetailsPage extends StatefulWidget {
   final String bookingId;
@@ -81,6 +85,16 @@ class _BookingDetailsPageState extends State<BookingDetailsPage> {
                           bookingId: booking.id,
                           tableNumber: booking.tableId?.tableNumber,
                           seatType: booking.tableId?.seatType,
+                        ),
+                      ),
+                    if (booking.paymentStatus?.toLowerCase() == "success")
+                      Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: CustomGradientButton(
+                          title: "Directions to Cafe",
+                          onTap: () => _openDirections(booking),
+                          height: 50,
+                          fontSize: 16,
                         ),
                       ),
                     const SizedBox(height: 24),
@@ -321,5 +335,40 @@ class _BookingDetailsPageState extends State<BookingDetailsPage> {
   String _getMonth(int month) {
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     return months[month - 1];
+  }
+
+  Future<void> _openDirections(BookingModel booking) async {
+    final outlet = booking.outletId;
+    final lat = outlet?.location?.latitude;
+    final lng = outlet?.location?.longitude;
+    final outletName = outlet?.name ?? outlet?.businessName ?? "Cafe";
+
+    if (lat == null || lng == null) {
+      Get.showCustomSnackBar(title: "Error", message: "Outlet location coordinates are not available");
+      return;
+    }
+
+    final googleUrl = 'https://www.google.com/maps/search/?api=1&query=$lat,$lng';
+    final appleUrl = 'https://maps.apple.com/?q=${Uri.encodeComponent(outletName)}&ll=$lat,$lng';
+
+    try {
+      if (Platform.isIOS) {
+        if (await canLaunchUrl(Uri.parse(appleUrl))) {
+          await launchUrl(Uri.parse(appleUrl), mode: LaunchMode.externalApplication);
+        } else if (await canLaunchUrl(Uri.parse(googleUrl))) {
+          await launchUrl(Uri.parse(googleUrl), mode: LaunchMode.externalApplication);
+        } else {
+          Get.showCustomSnackBar(title: "Error", message: "Could not open map applications");
+        }
+      } else {
+        if (await canLaunchUrl(Uri.parse(googleUrl))) {
+          await launchUrl(Uri.parse(googleUrl), mode: LaunchMode.externalApplication);
+        } else {
+          Get.showCustomSnackBar(title: "Error", message: "Could not open map applications");
+        }
+      }
+    } catch (e) {
+      Get.showCustomSnackBar(title: "Error", message: "Could not open map: $e");
+    }
   }
 }

@@ -4,6 +4,7 @@ import GoogleMaps
 import FirebaseCore
 import UserNotifications
 import awesome_notifications
+import shared_preferences_ios
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -11,7 +12,7 @@ import awesome_notifications
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GMSServices.provideAPIKey("AIzaSyCF5p283s_mCkkqO8SeuoSblojGpW-xfWw")
+    GMSServices.provideAPIKey("AIzaSyDf0aKkhQtwMnkHdjLEAmK7hjajE5T32cU")
     FirebaseApp.configure()
 
     if #available(iOS 10.0, *) {
@@ -23,6 +24,8 @@ import awesome_notifications
     SwiftAwesomeNotificationsPlugin.setPluginRegistrantCallback { registry in
         SwiftAwesomeNotificationsPlugin.register(
           with: registry.registrar(forPlugin: "io.flutter.plugins.awesomenotifications.AwesomeNotificationsPlugin")!)
+        FLTSharedPreferencesPlugin.register(
+          with: registry.registrar(forPlugin: "io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin")!)
     }
 
     application.registerForRemoteNotifications()

@@ -135,6 +135,7 @@ class _BookTablePageState extends State<BookTablePage>
       initialDate: bookingViewModel.selectedDate.value,
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(const Duration(days: 30)),
+      locale: const Locale('en', 'GB'),
       builder: (context, child) {
         return Theme(
           data: ThemeData.light().copyWith(

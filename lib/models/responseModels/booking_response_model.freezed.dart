@@ -1736,6 +1736,7 @@ mixin _$BookingModel {
   @JsonKey(name: '_id')
   String? get id => throw _privateConstructorUsedError;
   String? get status => throw _privateConstructorUsedError;
+  String? get paymentStatus => throw _privateConstructorUsedError;
   UserModel? get userId => throw _privateConstructorUsedError;
   OutletModel? get outletId => throw _privateConstructorUsedError;
   TableModel? get tableId => throw _privateConstructorUsedError;
@@ -1781,6 +1782,7 @@ abstract class $BookingModelCopyWith<$Res> {
   $Res call(
       {@JsonKey(name: '_id') String? id,
       String? status,
+      String? paymentStatus,
       UserModel? userId,
       OutletModel? outletId,
       TableModel? tableId,
@@ -1832,6 +1834,7 @@ class _$BookingModelCopyWithImpl<$Res, $Val extends BookingModel>
   $Res call({
     Object? id = freezed,
     Object? status = freezed,
+    Object? paymentStatus = freezed,
     Object? userId = freezed,
     Object? outletId = freezed,
     Object? tableId = freezed,
@@ -1870,6 +1873,10 @@ class _$BookingModelCopyWithImpl<$Res, $Val extends BookingModel>
       status: freezed == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
+              as String?,
+      paymentStatus: freezed == paymentStatus
+          ? _value.paymentStatus
+          : paymentStatus // ignore: cast_nullable_to_non_nullable
               as String?,
       userId: freezed == userId
           ? _value.userId
@@ -2050,6 +2057,7 @@ abstract class _$$BookingModelImplCopyWith<$Res>
   $Res call(
       {@JsonKey(name: '_id') String? id,
       String? status,
+      String? paymentStatus,
       UserModel? userId,
       OutletModel? outletId,
       TableModel? tableId,
@@ -2103,6 +2111,7 @@ class __$$BookingModelImplCopyWithImpl<$Res>
   $Res call({
     Object? id = freezed,
     Object? status = freezed,
+    Object? paymentStatus = freezed,
     Object? userId = freezed,
     Object? outletId = freezed,
     Object? tableId = freezed,
@@ -2141,6 +2150,10 @@ class __$$BookingModelImplCopyWithImpl<$Res>
       status: freezed == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
+              as String?,
+      paymentStatus: freezed == paymentStatus
+          ? _value.paymentStatus
+          : paymentStatus // ignore: cast_nullable_to_non_nullable
               as String?,
       userId: freezed == userId
           ? _value.userId
@@ -2268,6 +2281,7 @@ class _$BookingModelImpl implements _BookingModel {
   const _$BookingModelImpl(
       {@JsonKey(name: '_id') this.id,
       this.status,
+      this.paymentStatus,
       this.userId,
       this.outletId,
       this.tableId,
@@ -2310,6 +2324,8 @@ class _$BookingModelImpl implements _BookingModel {
   final String? id;
   @override
   final String? status;
+  @override
+  final String? paymentStatus;
   @override
   final UserModel? userId;
   @override
@@ -2402,7 +2418,7 @@ class _$BookingModelImpl implements _BookingModel {
 
   @override
   String toString() {
-    return 'BookingModel(id: $id, status: $status, userId: $userId, outletId: $outletId, tableId: $tableId, seatIds: $seatIds, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings)';
+    return 'BookingModel(id: $id, status: $status, paymentStatus: $paymentStatus, userId: $userId, outletId: $outletId, tableId: $tableId, seatIds: $seatIds, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings)';
   }
 
   @override
@@ -2412,6 +2428,8 @@ class _$BookingModelImpl implements _BookingModel {
             other is _$BookingModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.status, status) || other.status == status) &&
+            (identical(other.paymentStatus, paymentStatus) ||
+                other.paymentStatus == paymentStatus) &&
             (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.outletId, outletId) ||
                 other.outletId == outletId) &&
@@ -2468,6 +2486,7 @@ class _$BookingModelImpl implements _BookingModel {
         runtimeType,
         id,
         status,
+        paymentStatus,
         userId,
         outletId,
         tableId,
@@ -2517,6 +2536,7 @@ abstract class _BookingModel implements BookingModel {
   const factory _BookingModel(
       {@JsonKey(name: '_id') final String? id,
       final String? status,
+      final String? paymentStatus,
       final UserModel? userId,
       final OutletModel? outletId,
       final TableModel? tableId,
@@ -2555,6 +2575,8 @@ abstract class _BookingModel implements BookingModel {
   String? get id;
   @override
   String? get status;
+  @override
+  String? get paymentStatus;
   @override
   UserModel? get userId;
   @override

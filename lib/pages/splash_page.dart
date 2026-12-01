@@ -7,7 +7,6 @@ import '../models/requestModels/auth_request_model.dart';
 import '../utils/auth_utils.dart';
 import '../utils/snack_bar_extension.dart';
 import '../view_models/auth_view_model.dart';
-import 'google_map_test_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -24,14 +23,14 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     return StatefulWrapper(
       onInit: ()  async {
-       // final location = await authViewModel.fetchCurrentLocation();
-       // authViewModel.fetchDesignations();
-       // if(location == null ){
-       //   Get.showCustomSnackBar(title: 'Error', message: "Location is required.Please enable location and continue");
-       //   return;
-       // }
-       //
-       //  AuthUtils.getAppVersion().then((version) => authViewModel.validateVersion(ValidateVersionRequestModel(version: version)));
+       final location = await authViewModel.fetchCurrentLocation();
+       authViewModel.fetchDesignations();
+       if(location == null ){
+         Get.showCustomSnackBar(title: 'Error', message: "Location is required.Please enable location and continue");
+         return;
+       }
+
+        AuthUtils.getAppVersion().then((version) => authViewModel.validateVersion(ValidateVersionRequestModel(version: version)));
       },
       child: Scaffold(
         backgroundColor: CustomColors.primary,
@@ -41,13 +40,7 @@ class _SplashPageState extends State<SplashPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Spacer(),
-              InkWell(
-                onTap: (){
-                  Get.to(() => const GoogleMapTestPage());
-                },
-                  child: Image.asset("assets/images/bayitoLogo2.png",width: 200,height: 100,)),
-
-
+              Image.asset("assets/images/bayitoLogo2.png",width: 200,height: 100,),
               const Spacer(),
               const SizedBox(width: 20,height: 20,child: CircularProgressIndicator(color: CustomColors.secondary,strokeWidth: 1,)),
               const SizedBox(width: 20,height: 20)
