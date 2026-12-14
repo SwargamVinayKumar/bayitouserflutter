@@ -870,6 +870,7 @@ mixin _$ProfileData {
   dynamic get reservationCount => throw _privateConstructorUsedError;
   dynamic get connectionsCount => throw _privateConstructorUsedError;
   dynamic get favouritesCount => throw _privateConstructorUsedError;
+  dynamic get primaryAccountId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -904,7 +905,8 @@ abstract class $ProfileDataCopyWith<$Res> {
       String? updatedAt,
       dynamic reservationCount,
       dynamic connectionsCount,
-      dynamic favouritesCount});
+      dynamic favouritesCount,
+      dynamic primaryAccountId});
 
   $ChargesModelCopyWith<$Res>? get charges;
   $LocationModelCopyWith<$Res>? get location;
@@ -944,6 +946,7 @@ class _$ProfileDataCopyWithImpl<$Res, $Val extends ProfileData>
     Object? reservationCount = freezed,
     Object? connectionsCount = freezed,
     Object? favouritesCount = freezed,
+    Object? primaryAccountId = freezed,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -1030,6 +1033,10 @@ class _$ProfileDataCopyWithImpl<$Res, $Val extends ProfileData>
           ? _value.favouritesCount
           : favouritesCount // ignore: cast_nullable_to_non_nullable
               as dynamic,
+      primaryAccountId: freezed == primaryAccountId
+          ? _value.primaryAccountId
+          : primaryAccountId // ignore: cast_nullable_to_non_nullable
+              as dynamic,
     ) as $Val);
   }
 
@@ -1087,7 +1094,8 @@ abstract class _$$ProfileDataImplCopyWith<$Res>
       String? updatedAt,
       dynamic reservationCount,
       dynamic connectionsCount,
-      dynamic favouritesCount});
+      dynamic favouritesCount,
+      dynamic primaryAccountId});
 
   @override
   $ChargesModelCopyWith<$Res>? get charges;
@@ -1127,6 +1135,7 @@ class __$$ProfileDataImplCopyWithImpl<$Res>
     Object? reservationCount = freezed,
     Object? connectionsCount = freezed,
     Object? favouritesCount = freezed,
+    Object? primaryAccountId = freezed,
   }) {
     return _then(_$ProfileDataImpl(
       id: freezed == id
@@ -1213,6 +1222,10 @@ class __$$ProfileDataImplCopyWithImpl<$Res>
           ? _value.favouritesCount
           : favouritesCount // ignore: cast_nullable_to_non_nullable
               as dynamic,
+      primaryAccountId: freezed == primaryAccountId
+          ? _value.primaryAccountId
+          : primaryAccountId // ignore: cast_nullable_to_non_nullable
+              as dynamic,
     ));
   }
 }
@@ -1241,7 +1254,8 @@ class _$ProfileDataImpl implements _ProfileData {
       this.updatedAt,
       this.reservationCount,
       this.connectionsCount,
-      this.favouritesCount})
+      this.favouritesCount,
+      this.primaryAccountId})
       : _designations = designations;
 
   factory _$ProfileDataImpl.fromJson(Map<String, dynamic> json) =>
@@ -1298,10 +1312,12 @@ class _$ProfileDataImpl implements _ProfileData {
   final dynamic connectionsCount;
   @override
   final dynamic favouritesCount;
+  @override
+  final dynamic primaryAccountId;
 
   @override
   String toString() {
-    return 'ProfileData(id: $id, profilePic: $profilePic, outletType: $outletType, approvalStatus: $approvalStatus, reason: $reason, mobile: $mobile, name: $name, email: $email, dob: $dob, gender: $gender, password: $password, charges: $charges, location: $location, designations: $designations, notifyMe: $notifyMe, notifyMeText: $notifyMeText, createdAt: $createdAt, updatedAt: $updatedAt, reservationCount: $reservationCount, connectionsCount: $connectionsCount, favouritesCount: $favouritesCount)';
+    return 'ProfileData(id: $id, profilePic: $profilePic, outletType: $outletType, approvalStatus: $approvalStatus, reason: $reason, mobile: $mobile, name: $name, email: $email, dob: $dob, gender: $gender, password: $password, charges: $charges, location: $location, designations: $designations, notifyMe: $notifyMe, notifyMeText: $notifyMeText, createdAt: $createdAt, updatedAt: $updatedAt, reservationCount: $reservationCount, connectionsCount: $connectionsCount, favouritesCount: $favouritesCount, primaryAccountId: $primaryAccountId)';
   }
 
   @override
@@ -1341,7 +1357,9 @@ class _$ProfileDataImpl implements _ProfileData {
             const DeepCollectionEquality()
                 .equals(other.connectionsCount, connectionsCount) &&
             const DeepCollectionEquality()
-                .equals(other.favouritesCount, favouritesCount));
+                .equals(other.favouritesCount, favouritesCount) &&
+            const DeepCollectionEquality()
+                .equals(other.primaryAccountId, primaryAccountId));
   }
 
   @JsonKey(ignore: true)
@@ -1368,7 +1386,8 @@ class _$ProfileDataImpl implements _ProfileData {
         updatedAt,
         const DeepCollectionEquality().hash(reservationCount),
         const DeepCollectionEquality().hash(connectionsCount),
-        const DeepCollectionEquality().hash(favouritesCount)
+        const DeepCollectionEquality().hash(favouritesCount),
+        const DeepCollectionEquality().hash(primaryAccountId)
       ]);
 
   @JsonKey(ignore: true)
@@ -1407,7 +1426,8 @@ abstract class _ProfileData implements ProfileData {
       final String? updatedAt,
       final dynamic reservationCount,
       final dynamic connectionsCount,
-      final dynamic favouritesCount}) = _$ProfileDataImpl;
+      final dynamic favouritesCount,
+      final dynamic primaryAccountId}) = _$ProfileDataImpl;
 
   factory _ProfileData.fromJson(Map<String, dynamic> json) =
       _$ProfileDataImpl.fromJson;
@@ -1455,6 +1475,8 @@ abstract class _ProfileData implements ProfileData {
   dynamic get connectionsCount;
   @override
   dynamic get favouritesCount;
+  @override
+  dynamic get primaryAccountId;
   @override
   @JsonKey(ignore: true)
   _$$ProfileDataImplCopyWith<_$ProfileDataImpl> get copyWith =>

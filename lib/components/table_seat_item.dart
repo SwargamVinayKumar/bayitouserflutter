@@ -53,6 +53,7 @@ class TableItemWidgetPrime extends StatelessWidget {
 
     {"title": "Kids Table", "value": "Kids", "icon": Icons.deck_outlined},
     {"title": "Global Guest Table", "value": "Global Guest", "icon": Icons.deck_outlined},
+    {"title": "Celebrity Table", "value": "Celebrity", "icon": Icons.deck_outlined},
   ];
 
   IconData _iconForSeatTypeIcon(String? seatType) {

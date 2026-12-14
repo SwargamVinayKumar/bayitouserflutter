@@ -140,6 +140,7 @@ class _ReservationPageState extends State<ReservationPage> {
                         loading: (msg) => list.isEmpty
                             ? const ReservationListShimmer()
                             : _buildList(list, observer.value),
+                        loadingData: (msg) => ReservationListShimmer(),
                         success: (data) => list.isEmpty
                             ? const Center(child: EmptyDataView(text: "No Reservations yet"))
                             : _buildList(list, observer.value),

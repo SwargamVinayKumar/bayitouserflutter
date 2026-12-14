@@ -111,6 +111,7 @@ _$ProfileDataImpl _$$ProfileDataImplFromJson(Map<String, dynamic> json) =>
       reservationCount: json['reservationCount'],
       connectionsCount: json['connectionsCount'],
       favouritesCount: json['favouritesCount'],
+      primaryAccountId: json['primaryAccountId'],
     );
 
 Map<String, dynamic> _$$ProfileDataImplToJson(_$ProfileDataImpl instance) =>
@@ -136,6 +137,7 @@ Map<String, dynamic> _$$ProfileDataImplToJson(_$ProfileDataImpl instance) =>
       'reservationCount': instance.reservationCount,
       'connectionsCount': instance.connectionsCount,
       'favouritesCount': instance.favouritesCount,
+      'primaryAccountId': instance.primaryAccountId,
     };
 
 _$NotifyMeModelImpl _$$NotifyMeModelImplFromJson(Map<String, dynamic> json) =>

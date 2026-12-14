@@ -1,4 +1,5 @@
 
+import 'package:bayitouser/api/api_result.dart';
 import 'package:bayitouser/components/secondary_heading_component.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -26,6 +27,7 @@ class _SignUpPageState extends State<SignUpPage> with CodeAutoFill {
   @override
   void initState() {
     super.initState();
+    authViewModel.signUpObserver.value = ApiResult.init();
     listenForCode(); // start listening for OTP
   }
 

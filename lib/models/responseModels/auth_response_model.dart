@@ -78,7 +78,8 @@ abstract class ProfileData with _$ProfileData {
     String? updatedAt,
     dynamic reservationCount,
     dynamic connectionsCount,
-    dynamic favouritesCount
+    dynamic favouritesCount,
+    dynamic primaryAccountId
   }) = _ProfileData;
 
   factory ProfileData.fromJson(Map<String, dynamic> json) =>

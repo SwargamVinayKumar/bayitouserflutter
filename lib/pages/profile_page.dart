@@ -6,6 +6,7 @@ import 'package:bayitouser/pages/privacy_security_page.dart';
 import 'package:bayitouser/pages/regsiter_user_page.dart';
 import 'package:bayitouser/pages/sign_in_page.dart';
 import 'package:bayitouser/pages/support_page.dart';
+import 'package:bayitouser/pages/transactions_page.dart';
 import 'package:bayitouser/shimmer/profile_page_shimmer.dart';
 import 'package:bayitouser/utils/custom_color.dart';
 import 'package:bayitouser/utils/statefullwrapper.dart';
@@ -19,6 +20,8 @@ import '../components/helper_bottom_sheet.dart';
 import '../models/responseModels/auth_response_model.dart';
 import '../utils/auth_utils.dart';
 import '../utils/preference_manager.dart';
+import 'bankaccount_page.dart';
+import 'money_withdraw_page.dart';
 
 
 class ProfilePage extends StatefulWidget {
@@ -95,6 +98,24 @@ class _ProfilePageState extends State<ProfilePage> {
                       }),
                   ),
                   const SizedBox(height: 30),
+                  (userModel?.primaryAccountId == null)  ? InkWell(onTap: (){
+                    Get.to(() => const BankAccountPage());
+                  },child: Container(padding: EdgeInsets.all(10),decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),color: CustomColors.red.withOpacity(0.5)),child: Row(children: [Icon(Icons.error,size: 20,color: CustomColors.primary),Text("  Account Details Required",style: TextStyle(color: Colors.white,fontWeight: FontWeight.w700),)],),)) : ProfileItemComponent(
+                    icon: Icons.account_balance,
+                    title: "Account Settings",
+                    onTap: () {
+                      Get.to(() => MoneyWithdrawPage());
+                    },
+                  ),
+                  const DottedLine(dashColor: CustomColors.darkGray),
+                  ProfileItemComponent(
+                    icon: Icons.access_time_sharp,
+                    title: "Transactions",
+                    onTap: () {
+                      Get.to(() => TransactionsPage());
+                    },
+                  ),
+                  const DottedLine(dashColor: CustomColors.darkGray),
                   ProfileItemComponent(
                     icon: Icons.edit_outlined,
                     title: "Edit Profile",

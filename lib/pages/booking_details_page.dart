@@ -67,6 +67,7 @@ class _BookingDetailsPageState extends State<BookingDetailsPage> {
           return bookingViewModel.fetchBookingDetailsObserver.value.when(
             init: () => const SizedBox.shrink(),
             errorData: (e) => const SizedBox.shrink(),
+            loadingData: (e) => const SizedBox.shrink(),
             loading: (msg) => const BookingDetailsShimmer(),
             success: (data) {
               final booking = (data as BookingDetailsResponse).data;

@@ -22,6 +22,7 @@ mixin _$ApiResult<T> {
     required TResult Function(String error) error,
     required TResult Function(T? errorData) errorData,
     required TResult Function(String loading) loading,
+    required TResult Function(String? data) loadingData,
     required TResult Function() init,
   }) =>
       throw _privateConstructorUsedError;
@@ -31,6 +32,7 @@ mixin _$ApiResult<T> {
     TResult? Function(String error)? error,
     TResult? Function(T? errorData)? errorData,
     TResult? Function(String loading)? loading,
+    TResult? Function(String? data)? loadingData,
     TResult? Function()? init,
   }) =>
       throw _privateConstructorUsedError;
@@ -40,6 +42,7 @@ mixin _$ApiResult<T> {
     TResult Function(String error)? error,
     TResult Function(T? errorData)? errorData,
     TResult Function(String loading)? loading,
+    TResult Function(String? data)? loadingData,
     TResult Function()? init,
     required TResult orElse(),
   }) =>
@@ -50,6 +53,7 @@ mixin _$ApiResult<T> {
     required TResult Function(Error<T> value) error,
     required TResult Function(_ErrorData<T> value) errorData,
     required TResult Function(Loading<T> value) loading,
+    required TResult Function(_LoadingData<T> value) loadingData,
     required TResult Function(Init<T> value) init,
   }) =>
       throw _privateConstructorUsedError;
@@ -59,6 +63,7 @@ mixin _$ApiResult<T> {
     TResult? Function(Error<T> value)? error,
     TResult? Function(_ErrorData<T> value)? errorData,
     TResult? Function(Loading<T> value)? loading,
+    TResult? Function(_LoadingData<T> value)? loadingData,
     TResult? Function(Init<T> value)? init,
   }) =>
       throw _privateConstructorUsedError;
@@ -68,6 +73,7 @@ mixin _$ApiResult<T> {
     TResult Function(Error<T> value)? error,
     TResult Function(_ErrorData<T> value)? errorData,
     TResult Function(Loading<T> value)? loading,
+    TResult Function(_LoadingData<T> value)? loadingData,
     TResult Function(Init<T> value)? init,
     required TResult orElse(),
   }) =>
@@ -161,6 +167,7 @@ class _$SuccessImpl<T> implements _Success<T> {
     required TResult Function(String error) error,
     required TResult Function(T? errorData) errorData,
     required TResult Function(String loading) loading,
+    required TResult Function(String? data) loadingData,
     required TResult Function() init,
   }) {
     return success(data);
@@ -173,6 +180,7 @@ class _$SuccessImpl<T> implements _Success<T> {
     TResult? Function(String error)? error,
     TResult? Function(T? errorData)? errorData,
     TResult? Function(String loading)? loading,
+    TResult? Function(String? data)? loadingData,
     TResult? Function()? init,
   }) {
     return success?.call(data);
@@ -185,6 +193,7 @@ class _$SuccessImpl<T> implements _Success<T> {
     TResult Function(String error)? error,
     TResult Function(T? errorData)? errorData,
     TResult Function(String loading)? loading,
+    TResult Function(String? data)? loadingData,
     TResult Function()? init,
     required TResult orElse(),
   }) {
@@ -201,6 +210,7 @@ class _$SuccessImpl<T> implements _Success<T> {
     required TResult Function(Error<T> value) error,
     required TResult Function(_ErrorData<T> value) errorData,
     required TResult Function(Loading<T> value) loading,
+    required TResult Function(_LoadingData<T> value) loadingData,
     required TResult Function(Init<T> value) init,
   }) {
     return success(this);
@@ -213,6 +223,7 @@ class _$SuccessImpl<T> implements _Success<T> {
     TResult? Function(Error<T> value)? error,
     TResult? Function(_ErrorData<T> value)? errorData,
     TResult? Function(Loading<T> value)? loading,
+    TResult? Function(_LoadingData<T> value)? loadingData,
     TResult? Function(Init<T> value)? init,
   }) {
     return success?.call(this);
@@ -225,6 +236,7 @@ class _$SuccessImpl<T> implements _Success<T> {
     TResult Function(Error<T> value)? error,
     TResult Function(_ErrorData<T> value)? errorData,
     TResult Function(Loading<T> value)? loading,
+    TResult Function(_LoadingData<T> value)? loadingData,
     TResult Function(Init<T> value)? init,
     required TResult orElse(),
   }) {
@@ -312,6 +324,7 @@ class _$ErrorImpl<T> implements Error<T> {
     required TResult Function(String error) error,
     required TResult Function(T? errorData) errorData,
     required TResult Function(String loading) loading,
+    required TResult Function(String? data) loadingData,
     required TResult Function() init,
   }) {
     return error(this.error);
@@ -324,6 +337,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult? Function(String error)? error,
     TResult? Function(T? errorData)? errorData,
     TResult? Function(String loading)? loading,
+    TResult? Function(String? data)? loadingData,
     TResult? Function()? init,
   }) {
     return error?.call(this.error);
@@ -336,6 +350,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult Function(String error)? error,
     TResult Function(T? errorData)? errorData,
     TResult Function(String loading)? loading,
+    TResult Function(String? data)? loadingData,
     TResult Function()? init,
     required TResult orElse(),
   }) {
@@ -352,6 +367,7 @@ class _$ErrorImpl<T> implements Error<T> {
     required TResult Function(Error<T> value) error,
     required TResult Function(_ErrorData<T> value) errorData,
     required TResult Function(Loading<T> value) loading,
+    required TResult Function(_LoadingData<T> value) loadingData,
     required TResult Function(Init<T> value) init,
   }) {
     return error(this);
@@ -364,6 +380,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult? Function(Error<T> value)? error,
     TResult? Function(_ErrorData<T> value)? errorData,
     TResult? Function(Loading<T> value)? loading,
+    TResult? Function(_LoadingData<T> value)? loadingData,
     TResult? Function(Init<T> value)? init,
   }) {
     return error?.call(this);
@@ -376,6 +393,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult Function(Error<T> value)? error,
     TResult Function(_ErrorData<T> value)? errorData,
     TResult Function(Loading<T> value)? loading,
+    TResult Function(_LoadingData<T> value)? loadingData,
     TResult Function(Init<T> value)? init,
     required TResult orElse(),
   }) {
@@ -464,6 +482,7 @@ class _$ErrorDataImpl<T> implements _ErrorData<T> {
     required TResult Function(String error) error,
     required TResult Function(T? errorData) errorData,
     required TResult Function(String loading) loading,
+    required TResult Function(String? data) loadingData,
     required TResult Function() init,
   }) {
     return errorData(this.errorData);
@@ -476,6 +495,7 @@ class _$ErrorDataImpl<T> implements _ErrorData<T> {
     TResult? Function(String error)? error,
     TResult? Function(T? errorData)? errorData,
     TResult? Function(String loading)? loading,
+    TResult? Function(String? data)? loadingData,
     TResult? Function()? init,
   }) {
     return errorData?.call(this.errorData);
@@ -488,6 +508,7 @@ class _$ErrorDataImpl<T> implements _ErrorData<T> {
     TResult Function(String error)? error,
     TResult Function(T? errorData)? errorData,
     TResult Function(String loading)? loading,
+    TResult Function(String? data)? loadingData,
     TResult Function()? init,
     required TResult orElse(),
   }) {
@@ -504,6 +525,7 @@ class _$ErrorDataImpl<T> implements _ErrorData<T> {
     required TResult Function(Error<T> value) error,
     required TResult Function(_ErrorData<T> value) errorData,
     required TResult Function(Loading<T> value) loading,
+    required TResult Function(_LoadingData<T> value) loadingData,
     required TResult Function(Init<T> value) init,
   }) {
     return errorData(this);
@@ -516,6 +538,7 @@ class _$ErrorDataImpl<T> implements _ErrorData<T> {
     TResult? Function(Error<T> value)? error,
     TResult? Function(_ErrorData<T> value)? errorData,
     TResult? Function(Loading<T> value)? loading,
+    TResult? Function(_LoadingData<T> value)? loadingData,
     TResult? Function(Init<T> value)? init,
   }) {
     return errorData?.call(this);
@@ -528,6 +551,7 @@ class _$ErrorDataImpl<T> implements _ErrorData<T> {
     TResult Function(Error<T> value)? error,
     TResult Function(_ErrorData<T> value)? errorData,
     TResult Function(Loading<T> value)? loading,
+    TResult Function(_LoadingData<T> value)? loadingData,
     TResult Function(Init<T> value)? init,
     required TResult orElse(),
   }) {
@@ -615,6 +639,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     required TResult Function(String error) error,
     required TResult Function(T? errorData) errorData,
     required TResult Function(String loading) loading,
+    required TResult Function(String? data) loadingData,
     required TResult Function() init,
   }) {
     return loading(this.loading);
@@ -627,6 +652,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult? Function(String error)? error,
     TResult? Function(T? errorData)? errorData,
     TResult? Function(String loading)? loading,
+    TResult? Function(String? data)? loadingData,
     TResult? Function()? init,
   }) {
     return loading?.call(this.loading);
@@ -639,6 +665,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult Function(String error)? error,
     TResult Function(T? errorData)? errorData,
     TResult Function(String loading)? loading,
+    TResult Function(String? data)? loadingData,
     TResult Function()? init,
     required TResult orElse(),
   }) {
@@ -655,6 +682,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     required TResult Function(Error<T> value) error,
     required TResult Function(_ErrorData<T> value) errorData,
     required TResult Function(Loading<T> value) loading,
+    required TResult Function(_LoadingData<T> value) loadingData,
     required TResult Function(Init<T> value) init,
   }) {
     return loading(this);
@@ -667,6 +695,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult? Function(Error<T> value)? error,
     TResult? Function(_ErrorData<T> value)? errorData,
     TResult? Function(Loading<T> value)? loading,
+    TResult? Function(_LoadingData<T> value)? loadingData,
     TResult? Function(Init<T> value)? init,
   }) {
     return loading?.call(this);
@@ -679,6 +708,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult Function(Error<T> value)? error,
     TResult Function(_ErrorData<T> value)? errorData,
     TResult Function(Loading<T> value)? loading,
+    TResult Function(_LoadingData<T> value)? loadingData,
     TResult Function(Init<T> value)? init,
     required TResult orElse(),
   }) {
@@ -695,6 +725,164 @@ abstract class Loading<T> implements ApiResult<T> {
   String get loading;
   @JsonKey(ignore: true)
   _$$LoadingImplCopyWith<T, _$LoadingImpl<T>> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$LoadingDataImplCopyWith<T, $Res> {
+  factory _$$LoadingDataImplCopyWith(_$LoadingDataImpl<T> value,
+          $Res Function(_$LoadingDataImpl<T>) then) =
+      __$$LoadingDataImplCopyWithImpl<T, $Res>;
+  @useResult
+  $Res call({String? data});
+}
+
+/// @nodoc
+class __$$LoadingDataImplCopyWithImpl<T, $Res>
+    extends _$ApiResultCopyWithImpl<T, $Res, _$LoadingDataImpl<T>>
+    implements _$$LoadingDataImplCopyWith<T, $Res> {
+  __$$LoadingDataImplCopyWithImpl(
+      _$LoadingDataImpl<T> _value, $Res Function(_$LoadingDataImpl<T>) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? data = freezed,
+  }) {
+    return _then(_$LoadingDataImpl<T>(
+      freezed == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$LoadingDataImpl<T> implements _LoadingData<T> {
+  _$LoadingDataImpl(this.data);
+
+  @override
+  final String? data;
+
+  @override
+  String toString() {
+    return 'ApiResult<$T>.loadingData(data: $data)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LoadingDataImpl<T> &&
+            (identical(other.data, data) || other.data == data));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, data);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LoadingDataImplCopyWith<T, _$LoadingDataImpl<T>> get copyWith =>
+      __$$LoadingDataImplCopyWithImpl<T, _$LoadingDataImpl<T>>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(T? data) success,
+    required TResult Function(String error) error,
+    required TResult Function(T? errorData) errorData,
+    required TResult Function(String loading) loading,
+    required TResult Function(String? data) loadingData,
+    required TResult Function() init,
+  }) {
+    return loadingData(data);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(T? data)? success,
+    TResult? Function(String error)? error,
+    TResult? Function(T? errorData)? errorData,
+    TResult? Function(String loading)? loading,
+    TResult? Function(String? data)? loadingData,
+    TResult? Function()? init,
+  }) {
+    return loadingData?.call(data);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(T? data)? success,
+    TResult Function(String error)? error,
+    TResult Function(T? errorData)? errorData,
+    TResult Function(String loading)? loading,
+    TResult Function(String? data)? loadingData,
+    TResult Function()? init,
+    required TResult orElse(),
+  }) {
+    if (loadingData != null) {
+      return loadingData(data);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Success<T> value) success,
+    required TResult Function(Error<T> value) error,
+    required TResult Function(_ErrorData<T> value) errorData,
+    required TResult Function(Loading<T> value) loading,
+    required TResult Function(_LoadingData<T> value) loadingData,
+    required TResult Function(Init<T> value) init,
+  }) {
+    return loadingData(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Success<T> value)? success,
+    TResult? Function(Error<T> value)? error,
+    TResult? Function(_ErrorData<T> value)? errorData,
+    TResult? Function(Loading<T> value)? loading,
+    TResult? Function(_LoadingData<T> value)? loadingData,
+    TResult? Function(Init<T> value)? init,
+  }) {
+    return loadingData?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Success<T> value)? success,
+    TResult Function(Error<T> value)? error,
+    TResult Function(_ErrorData<T> value)? errorData,
+    TResult Function(Loading<T> value)? loading,
+    TResult Function(_LoadingData<T> value)? loadingData,
+    TResult Function(Init<T> value)? init,
+    required TResult orElse(),
+  }) {
+    if (loadingData != null) {
+      return loadingData(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _LoadingData<T> implements ApiResult<T> {
+  factory _LoadingData(final String? data) = _$LoadingDataImpl<T>;
+
+  String? get data;
+  @JsonKey(ignore: true)
+  _$$LoadingDataImplCopyWith<T, _$LoadingDataImpl<T>> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -740,6 +928,7 @@ class _$InitImpl<T> implements Init<T> {
     required TResult Function(String error) error,
     required TResult Function(T? errorData) errorData,
     required TResult Function(String loading) loading,
+    required TResult Function(String? data) loadingData,
     required TResult Function() init,
   }) {
     return init();
@@ -752,6 +941,7 @@ class _$InitImpl<T> implements Init<T> {
     TResult? Function(String error)? error,
     TResult? Function(T? errorData)? errorData,
     TResult? Function(String loading)? loading,
+    TResult? Function(String? data)? loadingData,
     TResult? Function()? init,
   }) {
     return init?.call();
@@ -764,6 +954,7 @@ class _$InitImpl<T> implements Init<T> {
     TResult Function(String error)? error,
     TResult Function(T? errorData)? errorData,
     TResult Function(String loading)? loading,
+    TResult Function(String? data)? loadingData,
     TResult Function()? init,
     required TResult orElse(),
   }) {
@@ -780,6 +971,7 @@ class _$InitImpl<T> implements Init<T> {
     required TResult Function(Error<T> value) error,
     required TResult Function(_ErrorData<T> value) errorData,
     required TResult Function(Loading<T> value) loading,
+    required TResult Function(_LoadingData<T> value) loadingData,
     required TResult Function(Init<T> value) init,
   }) {
     return init(this);
@@ -792,6 +984,7 @@ class _$InitImpl<T> implements Init<T> {
     TResult? Function(Error<T> value)? error,
     TResult? Function(_ErrorData<T> value)? errorData,
     TResult? Function(Loading<T> value)? loading,
+    TResult? Function(_LoadingData<T> value)? loadingData,
     TResult? Function(Init<T> value)? init,
   }) {
     return init?.call(this);
@@ -804,6 +997,7 @@ class _$InitImpl<T> implements Init<T> {
     TResult Function(Error<T> value)? error,
     TResult Function(_ErrorData<T> value)? errorData,
     TResult Function(Loading<T> value)? loading,
+    TResult Function(_LoadingData<T> value)? loadingData,
     TResult Function(Init<T> value)? init,
     required TResult orElse(),
   }) {

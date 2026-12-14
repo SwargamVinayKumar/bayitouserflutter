@@ -286,6 +286,7 @@ class HomePage extends StatelessWidget {
                     loading: (_) {
                       return const HomePageShimmer();
                     },
+                    loadingData: (e) =>  const HomePageShimmer(),
                     error: (error) {
                       return SizedBox(
                         height: 200,

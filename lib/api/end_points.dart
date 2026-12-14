@@ -47,4 +47,14 @@ class EndPoints {
 
   static const updateFavouriteStatus = "updateFavouriteStatus";
 
+
+  static const setAsPrimaryAccount = "setAsPrimaryAccount";
+  static const addBankAccount = "addBankAccount";
+  static const createAccount = "createAccount";
+  static const deleteAccount = "deleteAccount";
+  static const fetchAccounts = "fetchAccounts";
+  static const fetchWithdrawalDetails = "fetchWithdrawalDetails";
+  static const withdrawAmount = "withdrawAmount";
+  static const fetchTransactions = "fetchTransactions";
+
 }

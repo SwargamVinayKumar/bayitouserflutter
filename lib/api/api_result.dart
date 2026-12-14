@@ -8,5 +8,6 @@ sealed class ApiResult<T> with _$ApiResult {
   factory ApiResult.error(String error) = Error;
   factory ApiResult.errorData(T? errorData) = _ErrorData<T>;
   factory ApiResult.loading(String loading) = Loading;
+  factory ApiResult.loadingData(String? data) = _LoadingData<T>;
   factory ApiResult.init() = Init;
 }

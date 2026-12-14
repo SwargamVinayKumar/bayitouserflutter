@@ -4,6 +4,7 @@ import 'package:bayitouser/api/end_points.dart';
 import 'package:bayitouser/models/requestModels/booking_request_model.dart';
 import 'package:bayitouser/models/responseModels/booking_response_model.dart';
 import 'package:bayitouser/models/responseModels/table_response_model.dart';
+import 'package:bayitouser/pages/professional_booking_details_page.dart';
 import 'package:bayitouser/utils/snack_bar_extension.dart';
 import 'package:get/get.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
@@ -176,7 +177,7 @@ class BookingViewModel extends GetxController {
           };
 
           razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, (response) async {
-            Get.to(() => BookingDetailsPage(bookingId: data.data?.bookingId ?? ""));
+            Get.to(() => bookingId != null ? ProfessionalBookingDetailsPage(bookingId: data.data?.bookingId ?? "") :  BookingDetailsPage(bookingId: data.data?.bookingId ?? ""));
           });
           razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, (razorPayResponse) {
             confirmBookingObserver.value = ApiResult.error(

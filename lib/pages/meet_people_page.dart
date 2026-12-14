@@ -138,6 +138,7 @@ class _MeetPeoplePageState extends State<MeetPeoplePage> {
                     return state.when(
                       init: () => const SizedBox(),
                       errorData: (e) => const SizedBox.shrink(),
+                      loadingData: (e) => const SizedBox.shrink(),
                       loading: (_) => paginationModel.page == 1 
                           ? const MeetPeopleShimmer() 
                           : _buildList(paginationModel),

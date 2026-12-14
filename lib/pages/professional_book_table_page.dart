@@ -71,6 +71,7 @@ class _ProfessionalBookTablePageState extends State<ProfessionalBookTablePage> {
             return bookingViewModel.fetchBookingDetailsObserver.value.when(
               init: () => const SizedBox.shrink(),
               errorData: (e) => const SizedBox.shrink(),
+              loadingData: (e) => const SizedBox.shrink(),
               loading: (msg) => const Center(child: CircularProgressIndicator(color: CustomColors.secondary)),
               success: (data) {
                 final booking = (data as BookingDetailsResponse).data;

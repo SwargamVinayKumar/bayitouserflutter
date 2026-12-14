@@ -465,6 +465,7 @@ class _BookTablePageState extends State<BookTablePage>
       return bookingViewModel.fetchTablesObserver.value.when(
         init: () => const SizedBox.shrink(),
         errorData: (e) => const SizedBox.shrink(),
+          loadingData: (e) => const SizedBox.shrink(),
         loading: (msg) => Center(
           child: Column(
             children: [
