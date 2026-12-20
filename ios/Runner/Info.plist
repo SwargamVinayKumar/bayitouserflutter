@@ -24,6 +24,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>GMSServicesApiKey</key>
+	<string>AIzaSyDf0aKkhQtwMnkHdjLEAmK7hjajE5T32cU</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tez</string>
@@ -104,8 +106,6 @@
 	<string>Main</string>
 	<key>UIStatusBarHidden</key>
 	<false/>
-	<key>GMSServicesApiKey</key>
-	<string>AIzaSyDf0aKkhQtwMnkHdjLEAmK7hjajE5T32cU</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

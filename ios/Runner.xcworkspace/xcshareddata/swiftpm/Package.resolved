@@ -1,5 +1,4 @@
 {
-  "originHash" : "37bf7d549c943e4f2c683e5ee734b9bca1173ba11237f167da0b91f946e7b7f6",
   "pins" : [
     {
       "identity" : "dkcamera",
@@ -65,5 +64,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }
