@@ -59,6 +59,58 @@ class _RegisterUserPageState extends State<RegisterUserPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const Text("Account Type", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: CustomColors.secondary)),
+            const SizedBox(height: 12),
+            Obx(() => Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => authViewModel.userType.value = "user",
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      decoration: BoxDecoration(
+                        color: authViewModel.userType.value == "user" ? CustomColors.secondary : Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: CustomColors.secondary),
+                      ),
+                      child: Text(
+                        "User",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: authViewModel.userType.value == "user" ? Colors.white : CustomColors.secondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 15),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => authViewModel.userType.value = "professional",
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      decoration: BoxDecoration(
+                        color: authViewModel.userType.value == "professional" ? CustomColors.secondary : Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: CustomColors.secondary),
+                      ),
+                      child: Text(
+                        "Professional",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: authViewModel.userType.value == "professional" ? Colors.white : CustomColors.secondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            )),
+            const SizedBox(height: 25),
             const Text("Personal Details", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: CustomColors.secondary)),
             const SizedBox(height: 15),
             CustomTextFieldComponent(
@@ -105,49 +157,81 @@ class _RegisterUserPageState extends State<RegisterUserPage> {
               ],
             )),
             const SizedBox(height: 20),
-            const Text("Professional Details", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: CustomColors.secondary)),
-            const SizedBox(height: 15),
-            const Text("Select Designations", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: CustomColors.secondary)),
-            const SizedBox(height: 10),
             Obx(() {
-              if (authViewModel.fetchDesignationsObserver.value.maybeWhen(loading: (_) => true, orElse: () => false)) {
-                return  const Center(child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(),
-                    Text("Loading...",style: TextStyle(fontSize: 15,color: CustomColors.secondary,fontWeight: FontWeight.w600),)
-                  ],
-                ));
+              if (authViewModel.userType.value != "professional") {
+                return const SizedBox.shrink();
               }
-              return Wrap(
-                spacing: 8,
-                children: authViewModel.designationsList.map((designation) {
-                  return Obx(() {
-                    final isSelected = authViewModel.selectedDesignations.contains(designation.id);
-                    return FilterChip(
-                      label: Text(designation.name ?? ""),
-                      selected: isSelected,
-                      onSelected: (selected) {
-                        if (selected) {
-                          authViewModel.selectedDesignations.add(designation.id!);
-                        } else {
-                          authViewModel.selectedDesignations.remove(designation.id);
-                        }
-                      },
-                      selectedColor: CustomColors.secondary.withOpacity(0.2),
-                      checkmarkColor: CustomColors.secondary,
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 10),
+                  const Text("Professional Details", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: CustomColors.secondary)),
+                  const SizedBox(height: 15),
+                  const Text("Select Designations", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: CustomColors.secondary)),
+                  const SizedBox(height: 10),
+                  CustomTextFieldComponent(
+                    hintText: "Search Profession / Designation",
+                    textController: authViewModel.designationSearchController,
+                    onChanged: (val) => authViewModel.designationSearchQuery.value = val,
+                    prefixIcon: const Icon(Icons.search, color: CustomColors.secondary),
+                  ),
+                  const SizedBox(height: 15),
+                  Obx(() {
+                    if (authViewModel.fetchDesignationsObserver.value.maybeWhen(loading: (_) => true, orElse: () => false)) {
+                      return const Center(child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CircularProgressIndicator(),
+                          Text("Loading...", style: TextStyle(fontSize: 15, color: CustomColors.secondary, fontWeight: FontWeight.w600)),
+                        ],
+                      ));
+                    }
+                    final list = authViewModel.filteredDesignations;
+                    if (list.isEmpty) {
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10),
+                        child: Text("No designations found", style: TextStyle(color: Colors.grey)),
+                      );
+                    }
+                    return SizedBox(
+                      width: double.infinity,
+                      height: 300,
+                      child: SingleChildScrollView(child: Wrap(
+                        spacing: 8,
+                        children: list.map((designation) {
+                          return Obx(() {
+                            final isSelected = authViewModel.selectedDesignations.contains(designation.id);
+                            return FilterChip(
+                              label: Text(designation.name ?? ""),
+                              selected: isSelected,
+                              onSelected: (selected) {
+                                if (selected) {
+                                  authViewModel.selectedDesignations.add(designation.id!);
+                                } else {
+                                  authViewModel.selectedDesignations.remove(designation.id);
+                                }
+                              },
+                              selectedColor: CustomColors.secondary.withOpacity(0.2),
+                              checkmarkColor: CustomColors.secondary,
+                            );
+                          });
+                        }).toList(),
+                      ),),
                     );
-                  });
-                }).toList(),
+                  }),
+                  const SizedBox(height: 15),
+                  const Text("Charges per Hour", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: CustomColors.secondary)),
+                  const SizedBox(height: 10),
+                  CustomTextFieldComponent(
+                    hintText: "Charges per Hour",
+                    textController: authViewModel.perHourController,
+                    keyboardType: TextInputType.number,
+                    prefixIcon: const Icon(Icons.currency_rupee, color: CustomColors.secondary),
+                  ),
+                  const SizedBox(height: 20),
+                ],
               );
             }),
-            const SizedBox(height: 15),
-            CustomTextFieldComponent(
-              hintText: "Charges per Hour",
-              textController: authViewModel.perHourController,
-              keyboardType: TextInputType.number,
-              prefixIcon: const Icon(Icons.currency_rupee, color: CustomColors.secondary),
-            ),
             const SizedBox(height: 20),
             const Text("Location Details", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: CustomColors.secondary)),
             const SizedBox(height: 10),
@@ -219,7 +303,7 @@ class _RegisterUserPageState extends State<RegisterUserPage> {
               buttonTxt: widget.userModel != null ? "Update Profile" : "Register Now",
               observer: authViewModel.registerUserObserver,
               buttonClick: () {
-                authViewModel.registerUser();
+                authViewModel.registerUser(widget.userModel != null ? true : false);
               },
             ),
             const SizedBox(height: 20),

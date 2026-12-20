@@ -16,6 +16,7 @@ abstract class ValidateVersionRequestModel with _$ValidateVersionRequestModel{
 @freezed
 abstract class RegisterUserRequestModel with _$RegisterUserRequestModel {
   const factory RegisterUserRequestModel({
+    String? type,
     List<String>? designations,
     RegisterChargesRequestModel? charges,
     String? name,

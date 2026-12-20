@@ -149,10 +149,11 @@ class _OutletPageState extends State<OutletPage> {
 
                     return paginationModel.data.value.when(
                       init: () => const SizedBox(),
-                        errorData: (e) => const SizedBox(),
                       loading: (_) => paginationModel.page == 1 
                           ? const OutletListShimmer() 
                           : _buildOutletList(paginationModel),
+                      loadingData: (_) => const SizedBox.shrink(),
+                      errorData: (fcse) => const SizedBox(),
                       error: (error) => _buildError(error),
                       success: (response) {
                         final outlets = response?.data ?? [];

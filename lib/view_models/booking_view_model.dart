@@ -38,6 +38,7 @@ class BookingViewModel extends GetxController {
   final selectedDate = DateTime.now().obs;
   final selectedTimeIndex = (0).obs;
   final durationHours = 1.obs;
+  final readyToMeet = false.obs;
 
   List<String> timeSlots = [
     "12:00 AM", "01:00 AM", "02:00 AM", "03:00 AM", "04:00 AM", "05:00 AM",
@@ -45,6 +46,13 @@ class BookingViewModel extends GetxController {
     "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM",
     "06:00 PM", "07:00 PM", "08:00 PM", "09:00 PM", "10:00 PM", "11:00 PM"
   ];
+
+  RxList<String> sortedTimeSlots = [
+    "12:00 AM", "01:00 AM", "02:00 AM", "03:00 AM", "04:00 AM", "05:00 AM",
+    "06:00 AM", "07:00 AM", "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
+    "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM",
+    "06:00 PM", "07:00 PM", "08:00 PM", "09:00 PM", "10:00 PM", "11:00 PM"
+  ].obs;
 
   void selectTable(TableModel table) {
     selectedTable.value = table;
@@ -80,7 +88,7 @@ class BookingViewModel extends GetxController {
     }
   }
 
-  Future<void> checkAvailability(String outletId,BookingModel? bookingModel) async {
+  Future<void> checkAvailability(String outletId,BookingModel? bookingModel,) async {
     print(selectedTable.value);
     print(selectedSeats.toList());
     print(selectedTimeIndex.value);
@@ -91,8 +99,11 @@ class BookingViewModel extends GetxController {
 
     try {
       checkAvailabilityObserver.value = ApiResult.loading("Checking availability...");
-      
-      final checkIn = _getDateTimeFromSlot(selectedDate.value, timeSlots[selectedTimeIndex.value]);
+
+      print(timeSlots);
+      print(timeSlots[selectedTimeIndex.value]);
+      print(selectedDate.value);
+      final checkIn = _getDateTimeFromSlot(selectedDate.value, sortedTimeSlots[selectedTimeIndex.value]);
       final checkOut = checkIn.add(Duration(hours: durationHours.value));
 
       final seatIdsList = selectedSeats.map((s) => s.id).whereType<String>().toList();
@@ -129,6 +140,8 @@ class BookingViewModel extends GetxController {
         checkAvailabilityObserver.value = ApiResult.error("Something went wrong");
       }
     } catch (e) {
+      print("errorr");
+      print(e);
       Get.showCustomSnackBar(title: "Unavailable", message: e.toString());
       checkAvailabilityObserver.value = ApiResult.error(e.toString());
     }
@@ -158,6 +171,7 @@ class BookingViewModel extends GetxController {
         checkOut: checkOut.toIso8601String(),
         paymentType: "razorpay",
         bookingType: bookingId != null ? "professional" : "classic",
+        readyToMeet: bookingId != null ? true : readyToMeet.value,
       );
 
       final response = await apiProvider.post(bookingId != null ? EndPoints.confirmProfessionalBooking  : EndPoints.confirmBooking, request.toJson());

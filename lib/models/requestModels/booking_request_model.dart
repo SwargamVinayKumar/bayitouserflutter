@@ -15,6 +15,7 @@ abstract class BookingRequestModel with _$BookingRequestModel {
     String? checkOut,
     String? paymentType,
     String? bookingType,
+    bool? readyToMeet,
     List<Map<String, dynamic>>? guestDetailsList,
     String? couponId,
     Map<String, dynamic>? paymentDetails,

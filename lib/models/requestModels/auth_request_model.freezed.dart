@@ -169,6 +169,7 @@ RegisterUserRequestModel _$RegisterUserRequestModelFromJson(
 
 /// @nodoc
 mixin _$RegisterUserRequestModel {
+  String? get type => throw _privateConstructorUsedError;
   List<String>? get designations => throw _privateConstructorUsedError;
   RegisterChargesRequestModel? get charges =>
       throw _privateConstructorUsedError;
@@ -191,7 +192,8 @@ abstract class $RegisterUserRequestModelCopyWith<$Res> {
       _$RegisterUserRequestModelCopyWithImpl<$Res, RegisterUserRequestModel>;
   @useResult
   $Res call(
-      {List<String>? designations,
+      {String? type,
+      List<String>? designations,
       RegisterChargesRequestModel? charges,
       String? name,
       String? dob,
@@ -217,6 +219,7 @@ class _$RegisterUserRequestModelCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? type = freezed,
     Object? designations = freezed,
     Object? charges = freezed,
     Object? name = freezed,
@@ -226,6 +229,10 @@ class _$RegisterUserRequestModelCopyWithImpl<$Res,
     Object? referralCode = freezed,
   }) {
     return _then(_value.copyWith(
+      type: freezed == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String?,
       designations: freezed == designations
           ? _value.designations
           : designations // ignore: cast_nullable_to_non_nullable
@@ -292,7 +299,8 @@ abstract class _$$RegisterUserRequestModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {List<String>? designations,
+      {String? type,
+      List<String>? designations,
       RegisterChargesRequestModel? charges,
       String? name,
       String? dob,
@@ -319,6 +327,7 @@ class __$$RegisterUserRequestModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? type = freezed,
     Object? designations = freezed,
     Object? charges = freezed,
     Object? name = freezed,
@@ -328,6 +337,10 @@ class __$$RegisterUserRequestModelImplCopyWithImpl<$Res>
     Object? referralCode = freezed,
   }) {
     return _then(_$RegisterUserRequestModelImpl(
+      type: freezed == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String?,
       designations: freezed == designations
           ? _value._designations
           : designations // ignore: cast_nullable_to_non_nullable
@@ -364,7 +377,8 @@ class __$$RegisterUserRequestModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$RegisterUserRequestModelImpl implements _RegisterUserRequestModel {
   const _$RegisterUserRequestModelImpl(
-      {final List<String>? designations,
+      {this.type,
+      final List<String>? designations,
       this.charges,
       this.name,
       this.dob,
@@ -376,6 +390,8 @@ class _$RegisterUserRequestModelImpl implements _RegisterUserRequestModel {
   factory _$RegisterUserRequestModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$RegisterUserRequestModelImplFromJson(json);
 
+  @override
+  final String? type;
   final List<String>? _designations;
   @override
   List<String>? get designations {
@@ -401,7 +417,7 @@ class _$RegisterUserRequestModelImpl implements _RegisterUserRequestModel {
 
   @override
   String toString() {
-    return 'RegisterUserRequestModel(designations: $designations, charges: $charges, name: $name, dob: $dob, gender: $gender, location: $location, referralCode: $referralCode)';
+    return 'RegisterUserRequestModel(type: $type, designations: $designations, charges: $charges, name: $name, dob: $dob, gender: $gender, location: $location, referralCode: $referralCode)';
   }
 
   @override
@@ -409,6 +425,7 @@ class _$RegisterUserRequestModelImpl implements _RegisterUserRequestModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$RegisterUserRequestModelImpl &&
+            (identical(other.type, type) || other.type == type) &&
             const DeepCollectionEquality()
                 .equals(other._designations, _designations) &&
             (identical(other.charges, charges) || other.charges == charges) &&
@@ -425,6 +442,7 @@ class _$RegisterUserRequestModelImpl implements _RegisterUserRequestModel {
   @override
   int get hashCode => Object.hash(
       runtimeType,
+      type,
       const DeepCollectionEquality().hash(_designations),
       charges,
       name,
@@ -450,7 +468,8 @@ class _$RegisterUserRequestModelImpl implements _RegisterUserRequestModel {
 
 abstract class _RegisterUserRequestModel implements RegisterUserRequestModel {
   const factory _RegisterUserRequestModel(
-      {final List<String>? designations,
+      {final String? type,
+      final List<String>? designations,
       final RegisterChargesRequestModel? charges,
       final String? name,
       final String? dob,
@@ -461,6 +480,8 @@ abstract class _RegisterUserRequestModel implements RegisterUserRequestModel {
   factory _RegisterUserRequestModel.fromJson(Map<String, dynamic> json) =
       _$RegisterUserRequestModelImpl.fromJson;
 
+  @override
+  String? get type;
   @override
   List<String>? get designations;
   @override

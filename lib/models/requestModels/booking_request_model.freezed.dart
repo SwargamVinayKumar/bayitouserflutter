@@ -29,6 +29,7 @@ mixin _$BookingRequestModel {
   String? get checkOut => throw _privateConstructorUsedError;
   String? get paymentType => throw _privateConstructorUsedError;
   String? get bookingType => throw _privateConstructorUsedError;
+  bool? get readyToMeet => throw _privateConstructorUsedError;
   List<Map<String, dynamic>>? get guestDetailsList =>
       throw _privateConstructorUsedError;
   String? get couponId => throw _privateConstructorUsedError;
@@ -59,6 +60,7 @@ abstract class $BookingRequestModelCopyWith<$Res> {
       String? checkOut,
       String? paymentType,
       String? bookingType,
+      bool? readyToMeet,
       List<Map<String, dynamic>>? guestDetailsList,
       String? couponId,
       Map<String, dynamic>? paymentDetails,
@@ -88,6 +90,7 @@ class _$BookingRequestModelCopyWithImpl<$Res, $Val extends BookingRequestModel>
     Object? checkOut = freezed,
     Object? paymentType = freezed,
     Object? bookingType = freezed,
+    Object? readyToMeet = freezed,
     Object? guestDetailsList = freezed,
     Object? couponId = freezed,
     Object? paymentDetails = freezed,
@@ -131,6 +134,10 @@ class _$BookingRequestModelCopyWithImpl<$Res, $Val extends BookingRequestModel>
           ? _value.bookingType
           : bookingType // ignore: cast_nullable_to_non_nullable
               as String?,
+      readyToMeet: freezed == readyToMeet
+          ? _value.readyToMeet
+          : readyToMeet // ignore: cast_nullable_to_non_nullable
+              as bool?,
       guestDetailsList: freezed == guestDetailsList
           ? _value.guestDetailsList
           : guestDetailsList // ignore: cast_nullable_to_non_nullable
@@ -173,6 +180,7 @@ abstract class _$$BookingRequestModelImplCopyWith<$Res>
       String? checkOut,
       String? paymentType,
       String? bookingType,
+      bool? readyToMeet,
       List<Map<String, dynamic>>? guestDetailsList,
       String? couponId,
       Map<String, dynamic>? paymentDetails,
@@ -200,6 +208,7 @@ class __$$BookingRequestModelImplCopyWithImpl<$Res>
     Object? checkOut = freezed,
     Object? paymentType = freezed,
     Object? bookingType = freezed,
+    Object? readyToMeet = freezed,
     Object? guestDetailsList = freezed,
     Object? couponId = freezed,
     Object? paymentDetails = freezed,
@@ -243,6 +252,10 @@ class __$$BookingRequestModelImplCopyWithImpl<$Res>
           ? _value.bookingType
           : bookingType // ignore: cast_nullable_to_non_nullable
               as String?,
+      readyToMeet: freezed == readyToMeet
+          ? _value.readyToMeet
+          : readyToMeet // ignore: cast_nullable_to_non_nullable
+              as bool?,
       guestDetailsList: freezed == guestDetailsList
           ? _value._guestDetailsList
           : guestDetailsList // ignore: cast_nullable_to_non_nullable
@@ -280,6 +293,7 @@ class _$BookingRequestModelImpl implements _BookingRequestModel {
       this.checkOut,
       this.paymentType,
       this.bookingType,
+      this.readyToMeet,
       final List<Map<String, dynamic>>? guestDetailsList,
       this.couponId,
       final Map<String, dynamic>? paymentDetails,
@@ -318,6 +332,8 @@ class _$BookingRequestModelImpl implements _BookingRequestModel {
   final String? paymentType;
   @override
   final String? bookingType;
+  @override
+  final bool? readyToMeet;
   final List<Map<String, dynamic>>? _guestDetailsList;
   @override
   List<Map<String, dynamic>>? get guestDetailsList {
@@ -348,7 +364,7 @@ class _$BookingRequestModelImpl implements _BookingRequestModel {
 
   @override
   String toString() {
-    return 'BookingRequestModel(excludingBookingId: $excludingBookingId, bookingId: $bookingId, outletId: $outletId, tableId: $tableId, seatIds: $seatIds, checkIn: $checkIn, checkOut: $checkOut, paymentType: $paymentType, bookingType: $bookingType, guestDetailsList: $guestDetailsList, couponId: $couponId, paymentDetails: $paymentDetails, orderId: $orderId, paymentId: $paymentId)';
+    return 'BookingRequestModel(excludingBookingId: $excludingBookingId, bookingId: $bookingId, outletId: $outletId, tableId: $tableId, seatIds: $seatIds, checkIn: $checkIn, checkOut: $checkOut, paymentType: $paymentType, bookingType: $bookingType, readyToMeet: $readyToMeet, guestDetailsList: $guestDetailsList, couponId: $couponId, paymentDetails: $paymentDetails, orderId: $orderId, paymentId: $paymentId)';
   }
 
   @override
@@ -371,6 +387,8 @@ class _$BookingRequestModelImpl implements _BookingRequestModel {
                 other.paymentType == paymentType) &&
             (identical(other.bookingType, bookingType) ||
                 other.bookingType == bookingType) &&
+            (identical(other.readyToMeet, readyToMeet) ||
+                other.readyToMeet == readyToMeet) &&
             const DeepCollectionEquality()
                 .equals(other._guestDetailsList, _guestDetailsList) &&
             (identical(other.couponId, couponId) ||
@@ -395,6 +413,7 @@ class _$BookingRequestModelImpl implements _BookingRequestModel {
       checkOut,
       paymentType,
       bookingType,
+      readyToMeet,
       const DeepCollectionEquality().hash(_guestDetailsList),
       couponId,
       const DeepCollectionEquality().hash(_paymentDetails),
@@ -427,6 +446,7 @@ abstract class _BookingRequestModel implements BookingRequestModel {
       final String? checkOut,
       final String? paymentType,
       final String? bookingType,
+      final bool? readyToMeet,
       final List<Map<String, dynamic>>? guestDetailsList,
       final String? couponId,
       final Map<String, dynamic>? paymentDetails,
@@ -454,6 +474,8 @@ abstract class _BookingRequestModel implements BookingRequestModel {
   String? get paymentType;
   @override
   String? get bookingType;
+  @override
+  bool? get readyToMeet;
   @override
   List<Map<String, dynamic>>? get guestDetailsList;
   @override

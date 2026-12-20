@@ -21,6 +21,7 @@ Map<String, dynamic> _$$ValidateVersionRequestModelImplToJson(
 _$RegisterUserRequestModelImpl _$$RegisterUserRequestModelImplFromJson(
         Map<String, dynamic> json) =>
     _$RegisterUserRequestModelImpl(
+      type: json['type'] as String?,
       designations: (json['designations'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
@@ -41,6 +42,7 @@ _$RegisterUserRequestModelImpl _$$RegisterUserRequestModelImplFromJson(
 Map<String, dynamic> _$$RegisterUserRequestModelImplToJson(
         _$RegisterUserRequestModelImpl instance) =>
     <String, dynamic>{
+      'type': instance.type,
       'designations': instance.designations,
       'charges': instance.charges,
       'name': instance.name,

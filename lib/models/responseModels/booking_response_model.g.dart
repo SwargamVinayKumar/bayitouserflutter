@@ -31,6 +31,10 @@ _$BookingAvailabilityDataImpl _$$BookingAvailabilityDataImplFromJson(
         Map<String, dynamic> json) =>
     _$BookingAvailabilityDataImpl(
       available: json['available'] as bool?,
+      table: json['table'] == null
+          ? null
+          : TableModel.fromJson(json['table'] as Map<String, dynamic>),
+      editProfile: json['editProfile'] as bool?,
       bookingDetails: json['bookingDetails'] == null
           ? null
           : AvailabilityBookingDetails.fromJson(
@@ -47,6 +51,8 @@ Map<String, dynamic> _$$BookingAvailabilityDataImplToJson(
         _$BookingAvailabilityDataImpl instance) =>
     <String, dynamic>{
       'available': instance.available,
+      'table': instance.table,
+      'editProfile': instance.editProfile,
       'bookingDetails': instance.bookingDetails,
       'seats': instance.seats,
       'conflicts': instance.conflicts,
@@ -215,6 +221,7 @@ _$BookingModelImpl _$$BookingModelImplFromJson(Map<String, dynamic> json) =>
       userBookings: (json['userBookings'] as List<dynamic>?)
           ?.map((e) => BookingModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      readyToMeet: json['readyToMeet'] as bool?,
     );
 
 Map<String, dynamic> _$$BookingModelImplToJson(_$BookingModelImpl instance) =>
@@ -251,6 +258,7 @@ Map<String, dynamic> _$$BookingModelImplToJson(_$BookingModelImpl instance) =>
       'updatedAt': instance.updatedAt?.toIso8601String(),
       'bookingMappedTo': instance.bookingMappedTo,
       'userBookings': instance.userBookings,
+      'readyToMeet': instance.readyToMeet,
     };
 
 _$BookingLogImpl _$$BookingLogImplFromJson(Map<String, dynamic> json) =>

@@ -111,9 +111,9 @@ class _BookingDetailsPageState extends State<BookingDetailsPage> {
                       _infoRow(Icons.table_restaurant, "Table", "${booking.tableId?.tableNumber ?? ''} (${booking.tableId?.seatType ?? ''})"),
                       _infoRow(Icons.vpn_key, "Booking OTP", booking.bookingOTP?.toString() ?? "N/A"),
                     ]),
-                    _buildSectionTitle("Appointed Users"),
-                    const SizedBox(height: 16),
-                    Container(
+                    if(booking.readyToMeet == true) _buildSectionTitle("Appointed Users"),
+                    if(booking.readyToMeet == true)  const SizedBox(height: 16),
+                    if(booking.readyToMeet == true)  Container(
                       padding: const EdgeInsets.all(20),
                       decoration:BoxDecoration(borderRadius: const BorderRadius.all(Radius.circular(20)),color: CustomColors.white,boxShadow: [
                         BoxShadow(

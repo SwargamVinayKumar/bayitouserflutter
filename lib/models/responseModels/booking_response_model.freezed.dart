@@ -247,6 +247,8 @@ BookingAvailabilityData _$BookingAvailabilityDataFromJson(
 /// @nodoc
 mixin _$BookingAvailabilityData {
   bool? get available => throw _privateConstructorUsedError;
+  TableModel? get table => throw _privateConstructorUsedError;
+  bool? get editProfile => throw _privateConstructorUsedError;
   AvailabilityBookingDetails? get bookingDetails =>
       throw _privateConstructorUsedError;
   List<SeatModel>? get seats => throw _privateConstructorUsedError;
@@ -266,10 +268,13 @@ abstract class $BookingAvailabilityDataCopyWith<$Res> {
   @useResult
   $Res call(
       {bool? available,
+      TableModel? table,
+      bool? editProfile,
       AvailabilityBookingDetails? bookingDetails,
       List<SeatModel>? seats,
       List<BookingConflict>? conflicts});
 
+  $TableModelCopyWith<$Res>? get table;
   $AvailabilityBookingDetailsCopyWith<$Res>? get bookingDetails;
 }
 
@@ -288,6 +293,8 @@ class _$BookingAvailabilityDataCopyWithImpl<$Res,
   @override
   $Res call({
     Object? available = freezed,
+    Object? table = freezed,
+    Object? editProfile = freezed,
     Object? bookingDetails = freezed,
     Object? seats = freezed,
     Object? conflicts = freezed,
@@ -296,6 +303,14 @@ class _$BookingAvailabilityDataCopyWithImpl<$Res,
       available: freezed == available
           ? _value.available
           : available // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      table: freezed == table
+          ? _value.table
+          : table // ignore: cast_nullable_to_non_nullable
+              as TableModel?,
+      editProfile: freezed == editProfile
+          ? _value.editProfile
+          : editProfile // ignore: cast_nullable_to_non_nullable
               as bool?,
       bookingDetails: freezed == bookingDetails
           ? _value.bookingDetails
@@ -310,6 +325,18 @@ class _$BookingAvailabilityDataCopyWithImpl<$Res,
           : conflicts // ignore: cast_nullable_to_non_nullable
               as List<BookingConflict>?,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $TableModelCopyWith<$Res>? get table {
+    if (_value.table == null) {
+      return null;
+    }
+
+    return $TableModelCopyWith<$Res>(_value.table!, (value) {
+      return _then(_value.copyWith(table: value) as $Val);
+    });
   }
 
   @override
@@ -337,10 +364,14 @@ abstract class _$$BookingAvailabilityDataImplCopyWith<$Res>
   @useResult
   $Res call(
       {bool? available,
+      TableModel? table,
+      bool? editProfile,
       AvailabilityBookingDetails? bookingDetails,
       List<SeatModel>? seats,
       List<BookingConflict>? conflicts});
 
+  @override
+  $TableModelCopyWith<$Res>? get table;
   @override
   $AvailabilityBookingDetailsCopyWith<$Res>? get bookingDetails;
 }
@@ -359,6 +390,8 @@ class __$$BookingAvailabilityDataImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? available = freezed,
+    Object? table = freezed,
+    Object? editProfile = freezed,
     Object? bookingDetails = freezed,
     Object? seats = freezed,
     Object? conflicts = freezed,
@@ -367,6 +400,14 @@ class __$$BookingAvailabilityDataImplCopyWithImpl<$Res>
       available: freezed == available
           ? _value.available
           : available // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      table: freezed == table
+          ? _value.table
+          : table // ignore: cast_nullable_to_non_nullable
+              as TableModel?,
+      editProfile: freezed == editProfile
+          ? _value.editProfile
+          : editProfile // ignore: cast_nullable_to_non_nullable
               as bool?,
       bookingDetails: freezed == bookingDetails
           ? _value.bookingDetails
@@ -389,6 +430,8 @@ class __$$BookingAvailabilityDataImplCopyWithImpl<$Res>
 class _$BookingAvailabilityDataImpl implements _BookingAvailabilityData {
   const _$BookingAvailabilityDataImpl(
       {this.available,
+      this.table,
+      this.editProfile,
       this.bookingDetails,
       final List<SeatModel>? seats,
       final List<BookingConflict>? conflicts})
@@ -400,6 +443,10 @@ class _$BookingAvailabilityDataImpl implements _BookingAvailabilityData {
 
   @override
   final bool? available;
+  @override
+  final TableModel? table;
+  @override
+  final bool? editProfile;
   @override
   final AvailabilityBookingDetails? bookingDetails;
   final List<SeatModel>? _seats;
@@ -424,7 +471,7 @@ class _$BookingAvailabilityDataImpl implements _BookingAvailabilityData {
 
   @override
   String toString() {
-    return 'BookingAvailabilityData(available: $available, bookingDetails: $bookingDetails, seats: $seats, conflicts: $conflicts)';
+    return 'BookingAvailabilityData(available: $available, table: $table, editProfile: $editProfile, bookingDetails: $bookingDetails, seats: $seats, conflicts: $conflicts)';
   }
 
   @override
@@ -434,6 +481,9 @@ class _$BookingAvailabilityDataImpl implements _BookingAvailabilityData {
             other is _$BookingAvailabilityDataImpl &&
             (identical(other.available, available) ||
                 other.available == available) &&
+            (identical(other.table, table) || other.table == table) &&
+            (identical(other.editProfile, editProfile) ||
+                other.editProfile == editProfile) &&
             (identical(other.bookingDetails, bookingDetails) ||
                 other.bookingDetails == bookingDetails) &&
             const DeepCollectionEquality().equals(other._seats, _seats) &&
@@ -446,6 +496,8 @@ class _$BookingAvailabilityDataImpl implements _BookingAvailabilityData {
   int get hashCode => Object.hash(
       runtimeType,
       available,
+      table,
+      editProfile,
       bookingDetails,
       const DeepCollectionEquality().hash(_seats),
       const DeepCollectionEquality().hash(_conflicts));
@@ -468,6 +520,8 @@ class _$BookingAvailabilityDataImpl implements _BookingAvailabilityData {
 abstract class _BookingAvailabilityData implements BookingAvailabilityData {
   const factory _BookingAvailabilityData(
       {final bool? available,
+      final TableModel? table,
+      final bool? editProfile,
       final AvailabilityBookingDetails? bookingDetails,
       final List<SeatModel>? seats,
       final List<BookingConflict>? conflicts}) = _$BookingAvailabilityDataImpl;
@@ -477,6 +531,10 @@ abstract class _BookingAvailabilityData implements BookingAvailabilityData {
 
   @override
   bool? get available;
+  @override
+  TableModel? get table;
+  @override
+  bool? get editProfile;
   @override
   AvailabilityBookingDetails? get bookingDetails;
   @override
@@ -1766,6 +1824,7 @@ mixin _$BookingModel {
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   BookingModel? get bookingMappedTo => throw _privateConstructorUsedError;
   List<BookingModel>? get userBookings => throw _privateConstructorUsedError;
+  bool? get readyToMeet => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1811,7 +1870,8 @@ abstract class $BookingModelCopyWith<$Res> {
       DateTime? createdAt,
       DateTime? updatedAt,
       BookingModel? bookingMappedTo,
-      List<BookingModel>? userBookings});
+      List<BookingModel>? userBookings,
+      bool? readyToMeet});
 
   $UserModelCopyWith<$Res>? get userId;
   $OutletModelCopyWith<$Res>? get outletId;
@@ -1864,6 +1924,7 @@ class _$BookingModelCopyWithImpl<$Res, $Val extends BookingModel>
     Object? updatedAt = freezed,
     Object? bookingMappedTo = freezed,
     Object? userBookings = freezed,
+    Object? readyToMeet = freezed,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -1994,6 +2055,10 @@ class _$BookingModelCopyWithImpl<$Res, $Val extends BookingModel>
           ? _value.userBookings
           : userBookings // ignore: cast_nullable_to_non_nullable
               as List<BookingModel>?,
+      readyToMeet: freezed == readyToMeet
+          ? _value.readyToMeet
+          : readyToMeet // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ) as $Val);
   }
 
@@ -2086,7 +2151,8 @@ abstract class _$$BookingModelImplCopyWith<$Res>
       DateTime? createdAt,
       DateTime? updatedAt,
       BookingModel? bookingMappedTo,
-      List<BookingModel>? userBookings});
+      List<BookingModel>? userBookings,
+      bool? readyToMeet});
 
   @override
   $UserModelCopyWith<$Res>? get userId;
@@ -2141,6 +2207,7 @@ class __$$BookingModelImplCopyWithImpl<$Res>
     Object? updatedAt = freezed,
     Object? bookingMappedTo = freezed,
     Object? userBookings = freezed,
+    Object? readyToMeet = freezed,
   }) {
     return _then(_$BookingModelImpl(
       id: freezed == id
@@ -2271,6 +2338,10 @@ class __$$BookingModelImplCopyWithImpl<$Res>
           ? _value._userBookings
           : userBookings // ignore: cast_nullable_to_non_nullable
               as List<BookingModel>?,
+      readyToMeet: freezed == readyToMeet
+          ? _value.readyToMeet
+          : readyToMeet // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ));
   }
 }
@@ -2310,7 +2381,8 @@ class _$BookingModelImpl implements _BookingModel {
       this.createdAt,
       this.updatedAt,
       this.bookingMappedTo,
-      final List<BookingModel>? userBookings})
+      final List<BookingModel>? userBookings,
+      this.readyToMeet})
       : _seatIds = seatIds,
         _logs = logs,
         _paymentLogs = paymentLogs,
@@ -2417,8 +2489,11 @@ class _$BookingModelImpl implements _BookingModel {
   }
 
   @override
+  final bool? readyToMeet;
+
+  @override
   String toString() {
-    return 'BookingModel(id: $id, status: $status, paymentStatus: $paymentStatus, userId: $userId, outletId: $outletId, tableId: $tableId, seatIds: $seatIds, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings)';
+    return 'BookingModel(id: $id, status: $status, paymentStatus: $paymentStatus, userId: $userId, outletId: $outletId, tableId: $tableId, seatIds: $seatIds, bookingType: $bookingType, bookingOTP: $bookingOTP, paymentType: $paymentType, orderId: $orderId, paymentId: $paymentId, checkIn: $checkIn, checkOut: $checkOut, bookingHours: $bookingHours, baseCharges: $baseCharges, professionalCharges: $professionalCharges, amount: $amount, discount: $discount, charges: $charges, subTotal: $subTotal, refundedAmount: $refundedAmount, logs: $logs, couponId: $couponId, paymentLogs: $paymentLogs, guestDetailsList: $guestDetailsList, userVisited: $userVisited, cancellationDetails: $cancellationDetails, createdAt: $createdAt, updatedAt: $updatedAt, bookingMappedTo: $bookingMappedTo, userBookings: $userBookings, readyToMeet: $readyToMeet)';
   }
 
   @override
@@ -2477,7 +2552,9 @@ class _$BookingModelImpl implements _BookingModel {
             (identical(other.bookingMappedTo, bookingMappedTo) ||
                 other.bookingMappedTo == bookingMappedTo) &&
             const DeepCollectionEquality()
-                .equals(other._userBookings, _userBookings));
+                .equals(other._userBookings, _userBookings) &&
+            (identical(other.readyToMeet, readyToMeet) ||
+                other.readyToMeet == readyToMeet));
   }
 
   @JsonKey(ignore: true)
@@ -2515,7 +2592,8 @@ class _$BookingModelImpl implements _BookingModel {
         createdAt,
         updatedAt,
         bookingMappedTo,
-        const DeepCollectionEquality().hash(_userBookings)
+        const DeepCollectionEquality().hash(_userBookings),
+        readyToMeet
       ]);
 
   @JsonKey(ignore: true)
@@ -2565,7 +2643,8 @@ abstract class _BookingModel implements BookingModel {
       final DateTime? createdAt,
       final DateTime? updatedAt,
       final BookingModel? bookingMappedTo,
-      final List<BookingModel>? userBookings}) = _$BookingModelImpl;
+      final List<BookingModel>? userBookings,
+      final bool? readyToMeet}) = _$BookingModelImpl;
 
   factory _BookingModel.fromJson(Map<String, dynamic> json) =
       _$BookingModelImpl.fromJson;
@@ -2635,6 +2714,8 @@ abstract class _BookingModel implements BookingModel {
   BookingModel? get bookingMappedTo;
   @override
   List<BookingModel>? get userBookings;
+  @override
+  bool? get readyToMeet;
   @override
   @JsonKey(ignore: true)
   _$$BookingModelImplCopyWith<_$BookingModelImpl> get copyWith =>

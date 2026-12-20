@@ -19,6 +19,7 @@ _$BookingRequestModelImpl _$$BookingRequestModelImplFromJson(
       checkOut: json['checkOut'] as String?,
       paymentType: json['paymentType'] as String?,
       bookingType: json['bookingType'] as String?,
+      readyToMeet: json['readyToMeet'] as bool?,
       guestDetailsList: (json['guestDetailsList'] as List<dynamic>?)
           ?.map((e) => e as Map<String, dynamic>)
           .toList(),
@@ -40,6 +41,7 @@ Map<String, dynamic> _$$BookingRequestModelImplToJson(
       'checkOut': instance.checkOut,
       'paymentType': instance.paymentType,
       'bookingType': instance.bookingType,
+      'readyToMeet': instance.readyToMeet,
       'guestDetailsList': instance.guestDetailsList,
       'couponId': instance.couponId,
       'paymentDetails': instance.paymentDetails,

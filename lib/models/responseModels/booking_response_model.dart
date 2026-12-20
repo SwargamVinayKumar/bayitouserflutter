@@ -29,6 +29,8 @@ abstract class BookingAvailabilityResponse
 abstract class BookingAvailabilityData with _$BookingAvailabilityData {
   const factory BookingAvailabilityData({
     bool? available,
+    TableModel? table,
+    bool? editProfile,
     AvailabilityBookingDetails? bookingDetails,
     List<SeatModel>? seats,
     List<BookingConflict>? conflicts,
@@ -146,6 +148,7 @@ abstract class BookingModel with _$BookingModel {
     DateTime? updatedAt,
     BookingModel? bookingMappedTo,
     List<BookingModel>? userBookings,
+    bool? readyToMeet
   }) = _BookingModel;
 
   factory BookingModel.fromJson(Map<String, dynamic> json) =>

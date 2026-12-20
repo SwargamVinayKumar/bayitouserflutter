@@ -5,6 +5,7 @@ import 'package:bayitouser/components/custom_action_button.dart';
 import 'package:bayitouser/components/custom_gradient_button.dart';
 import 'package:bayitouser/components/custom_lottie_loading.dart';
 import 'package:bayitouser/components/empty_data_view.dart';
+import 'package:bayitouser/components/helper_bottom_sheet.dart';
 import 'package:bayitouser/components/table_seat_item.dart';
 import 'package:bayitouser/models/responseModels/outlet_response_model.dart';
 import 'package:bayitouser/pages/sign_in_page.dart';
@@ -73,21 +74,111 @@ class _BookTablePageState extends State<BookTablePage>
     });
   }
 
+  DaySlot? _getDaySlotForDate(DateTime date) {
+    final dayName = DateFormat("EEEE").format(date).toLowerCase();
+    final daySlots = widget.outletModel?.daySlots;
+    if (daySlots == null) return null;
+    try {
+      return daySlots.firstWhere((slot) => slot.day?.toLowerCase() == dayName);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  List<String> _getAvailableTimeSlotsForDate(DateTime date) {
+    final daySlot = _getDaySlotForDate(date);
+    if (daySlot == null || daySlot.status == false) {
+      return [];
+    }
+
+    int startHour = (daySlot.startTime ?? 0) ~/ 3600000;
+    int endHour = (daySlot.endTime ?? 0) ~/ 3600000;
+    if (endHour <= startHour) {
+      endHour = 24;
+    }
+
+    List<String> slots = [];
+    for (int hour = startHour; hour < endHour; hour++) {
+      final dt = DateTime(2026, 1, 1, hour, 0);
+      slots.add(DateFormat("hh:mm a").format(dt));
+    }
+    return slots;
+  }
+
   void _checkAndUpdateTimeSlotForToday() {
     final now = DateTime.now();
     final selectedDate = bookingViewModel.selectedDate.value;
     bool isToday = selectedDate.year == now.year &&
                    selectedDate.month == now.month &&
                    selectedDate.day == now.day;
+                   
+    final timeSlots = _getAvailableTimeSlotsForDate(selectedDate);
+    bookingViewModel.sortedTimeSlots.value = timeSlots;
+    if (timeSlots.isEmpty) {
+      bookingViewModel.selectedTimeIndex.value = -1;
+      return;
+    }
+
     if (isToday) {
       int minAllowedHour = now.hour;
       if (now.minute > 0) {
         minAllowedHour = now.hour + 1;
       }
-      if (bookingViewModel.selectedTimeIndex.value < minAllowedHour) {
-        bookingViewModel.selectedTimeIndex.value = minAllowedHour > 23 ? 23 : minAllowedHour;
+      
+      int targetIndex = 0;
+      for (int i = 0; i < timeSlots.length; i++) {
+        final parsedDate = DateFormat("hh:mm a").parse(timeSlots[i]);
+        if (parsedDate.hour >= minAllowedHour) {
+          targetIndex = i;
+          break;
+        }
+        targetIndex = i;
+      }
+      bookingViewModel.selectedTimeIndex.value = targetIndex > timeSlots.length - 1 ? timeSlots.length - 1 : targetIndex;
+    } else {
+      if (bookingViewModel.selectedTimeIndex.value >= timeSlots.length || bookingViewModel.selectedTimeIndex.value < 0) {
+        bookingViewModel.selectedTimeIndex.value = 0;
       }
     }
+  }
+
+  Widget _buildOutletClosedView() {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
+      alignment: Alignment.center,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Image.asset(
+              "assets/images/cafe.jpg",
+              width: 160,
+              height: 160,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            "Outlet Closed",
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: CustomColors.secondary,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            "This outlet is closed on the selected date.\nPlease choose another date.",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.grey.shade600,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   // ✅ Using ever() instead of listen() — fires reliably on Rx changes
@@ -174,35 +265,47 @@ class _BookTablePageState extends State<BookTablePage>
                   physics: const BouncingScrollPhysics(),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 12),
-                        buildOutletInfo(widget.outletModel),
-                        const SizedBox(height: 28),
-                        buildSectionHeader(
-                            "Select Date", Icons.calendar_today_rounded),
-                        const SizedBox(height: 12),
-                        _buildDatePicker(),
-                        const SizedBox(height: 28),
-                        buildSectionHeader(
-                            "Select Time Slot", Icons.access_time_rounded),
-                        const SizedBox(height: 14),
-                        _buildTimeSlotPicker(),
-                        const SizedBox(height: 28),
-                        buildSectionHeader("Duration", Icons.timer_rounded),
-                        const SizedBox(height: 12),
-                        _buildDurationPicker(),
-                        const SizedBox(height: 28),
-                        buildSectionHeader(
-                            "Select Table", Icons.table_restaurant_rounded),
-                        const SizedBox(height: 16),
-                        _buildTableSelection(),
-                        const SizedBox(height: 32),
-                        _buildBookingActions(),
-                        const SizedBox(height: 30),
-                      ],
-                    ),
+                    child: Obx(() {
+                      final selectedDate = bookingViewModel.selectedDate.value;
+                      final timeSlots = _getAvailableTimeSlotsForDate(selectedDate);
+                      bookingViewModel.sortedTimeSlots.value = timeSlots;
+                      final isClosed = timeSlots.isEmpty;
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 12),
+                          buildOutletInfo(widget.outletModel),
+                          const SizedBox(height: 28),
+                          buildSectionHeader(
+                              "Select Date", Icons.calendar_today_rounded),
+                          const SizedBox(height: 12),
+                          _buildDatePicker(),
+                          const SizedBox(height: 28),
+                          buildSectionHeader(
+                              "Select Time Slot", Icons.access_time_rounded),
+                          const SizedBox(height: 14),
+                          _buildTimeSlotPicker(),
+                          const SizedBox(height: 28),
+                          if (isClosed) ...[
+                            _buildOutletClosedView(),
+                            const SizedBox(height: 40),
+                          ] else ...[
+                            buildSectionHeader("Duration", Icons.timer_rounded),
+                            const SizedBox(height: 12),
+                            _buildDurationPicker(),
+                            const SizedBox(height: 28),
+                            buildSectionHeader(
+                                "Select Table", Icons.table_restaurant_rounded),
+                            const SizedBox(height: 16),
+                            _buildTableSelection(),
+                            const SizedBox(height: 32),
+                            _buildBookingActions(),
+                            const SizedBox(height: 30),
+                          ],
+                        ],
+                      );
+                    }),
                   ),
                 ),
               ),
@@ -309,93 +412,117 @@ class _BookTablePageState extends State<BookTablePage>
   }
 
   Widget _buildTimeSlotPicker() {
-    return SizedBox(
-      height: 50,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        itemBuilder: (context, index) {
-          return Obx(() {
-            bool isSelected =
-                bookingViewModel.selectedTimeIndex.value == index;
+    return Obx(() {
+      final selectedDate = bookingViewModel.selectedDate.value;
+      final timeSlots = _getAvailableTimeSlotsForDate(selectedDate);
+      bookingViewModel.sortedTimeSlots.value = timeSlots;
+
+      if (timeSlots.isEmpty) {
+        return const SizedBox.shrink();
+      }
+
+      return SizedBox(
+        height: 50,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          itemCount: timeSlots.length,
+          itemBuilder: (context, index) {
+
 
             final now = DateTime.now();
-            final selectedDate = bookingViewModel.selectedDate.value;
             bool isToday = selectedDate.year == now.year &&
                            selectedDate.month == now.month &&
                            selectedDate.day == now.day;
+            
+            final parsedDate = DateFormat("hh:mm a").parse(timeSlots[index]);
+            int slotHour = parsedDate.hour;
             int minAllowedHour = now.hour;
             if (now.minute > 0) {
               minAllowedHour = now.hour + 1;
             }
-            bool isDisabled = isToday && index < minAllowedHour;
+            bool isDisabled = isToday && slotHour < minAllowedHour;
 
-            return isDisabled ? const SizedBox() : GestureDetector(
-              onTap: isDisabled
-                  ? null
-                  : () {
-                      bookingViewModel.selectedTimeIndex.value = index;
-                    },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeInOut,
-                padding: const EdgeInsets.symmetric(horizontal: 22),
-                decoration: BoxDecoration(
-                  gradient: isSelected
-                      ? LinearGradient(
-                    colors: [
-                      CustomColors.secondary,
-                      CustomColors.secondary.withOpacity(0.8),
-                    ],
-                  )
-                      : null,
-                  color: isDisabled
-                      ? Colors.grey.shade200
-                      : (isSelected ? null : Colors.grey.shade50),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: isDisabled
-                        ? Colors.grey.shade300
-                        : (isSelected
-                            ? CustomColors.secondary
-                            : Colors.grey.shade200),
-                    width: isSelected ? 1.5 : 1,
-                  ),
-                  boxShadow: isSelected
-                      ? [
-                    BoxShadow(
-                      color: CustomColors.secondary.withOpacity(0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                      : [],
-                ),
-                child: Center(
-                  child: Text(
-                    bookingViewModel.timeSlots[index],
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
+            return isDisabled ? const SizedBox() : Obx((){
+              bool isSelected =
+                  bookingViewModel.selectedTimeIndex.value == index;
+
+              return  Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: GestureDetector(
+                  onTap: isDisabled
+                      ? null
+                      : () {
+                          bookingViewModel.selectedTimeIndex.value = index;
+                        },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeInOut,
+                    padding: const EdgeInsets.symmetric(horizontal: 22),
+                    decoration: BoxDecoration(
+                      gradient: isSelected
+                          ? LinearGradient(
+                        colors: [
+                          CustomColors.secondary,
+                          CustomColors.secondary.withOpacity(0.8),
+                        ],
+                      )
+                          : null,
                       color: isDisabled
-                          ? Colors.grey.shade400
-                          : (isSelected ? Colors.white : CustomColors.secondary),
+                          ? Colors.grey.shade200
+                          : (isSelected ? null : Colors.grey.shade50),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: isDisabled
+                            ? Colors.grey.shade300
+                            : (isSelected
+                                ? CustomColors.secondary
+                                : Colors.grey.shade200),
+                        width: isSelected ? 1.5 : 1,
+                      ),
+                      boxShadow: isSelected
+                          ? [
+                        BoxShadow(
+                          color: CustomColors.secondary.withOpacity(0.3),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
+                          : [],
+                    ),
+                    child: Center(
+                      child: Text(
+                        timeSlots[index],
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: isDisabled
+                              ? Colors.grey.shade400
+                              : (isSelected ? Colors.white : CustomColors.secondary),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
+              );},
             );
-          });
-        },
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
-        itemCount: bookingViewModel.timeSlots.length,
-      ),
-    );
+          },
+        ),
+      );
+    });
   }
 
   Widget _buildDurationPicker() {
     return Obx(() {
-      int maxHours = 24 - bookingViewModel.selectedTimeIndex.value;
+      final selectedDate = bookingViewModel.selectedDate.value;
+      final timeSlots = _getAvailableTimeSlotsForDate(selectedDate);
+      bookingViewModel.sortedTimeSlots.value = timeSlots;
+      int currentIndex = bookingViewModel.selectedTimeIndex.value;
+
+      int maxHours = 5;
+      if (currentIndex >= 0 && currentIndex < timeSlots.length) {
+        maxHours = timeSlots.length - currentIndex;
+      }
       int allowedMax = maxHours < 1 ? 1 : (maxHours > 5 ? 5 : maxHours);
 
       if (bookingViewModel.durationHours.value > allowedMax) {
@@ -514,8 +641,9 @@ class _BookTablePageState extends State<BookTablePage>
                   },
                 ),
               ),
-              Text(
-                "Highlights",
+              const SizedBox(height: 14),
+              const Text(
+                "Table Amenities",
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -635,7 +763,74 @@ class _BookTablePageState extends State<BookTablePage>
                     _buildSeatSection(data.data.seats),
                     const SizedBox(height: 24),
                     if (data.data?.bookingDetails != null)
-                      _buildPriceSummary(data.data!.bookingDetails!),
+                      buildPriceSummary(data.data),
+                    const SizedBox(height: 10),
+                    if (data.data?.bookingDetails != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: CustomColors.secondary.withOpacity(0.04),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: CustomColors.secondary.withOpacity(0.15)),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  Icon(Icons.handshake_rounded, color: CustomColors.secondary, size: 22),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "I'm Ready To Meet",
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w700,
+                                            color: CustomColors.secondary,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          "Allow appointments along with table booking",
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: Colors.grey.shade600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Obx(() => Switch(
+                              value: bookingViewModel.readyToMeet.value,
+                              activeColor: CustomColors.secondary,
+                              onChanged: (val) {
+                                if(val == true && data.data?.editProfile == true){
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true, // allows full height scroll
+                                    shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                                    ),
+                                    builder: (context) {
+                                      return HelperBottomSheet(assetImage: "assets/images/missing_profile.png",btn2Click:() {  Get.back();  },btn2Txt: "Ok" ,btn1Txt: "Cancel",btn1Click: () {  Get.back();  }, authViewModel: authViewModel,title: "Details Required!",message: "Please edit your profile and fill professionals details and pricing charges",);
+                                    },
+                                  );
+                                  ;
+                                  return;
+                                }
+                                bookingViewModel.readyToMeet.value = val;
+                              },
+                            )),
+                          ],
+                        ),
+                      ),
                     if (data.data?.bookingDetails != null)
                       const SizedBox(height: 24),
                     if (data.data?.bookingDetails != null)
@@ -810,108 +1005,7 @@ class _BookTablePageState extends State<BookTablePage>
     });
   }
 
-  Widget _buildPriceSummary(AvailabilityBookingDetails details) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            CustomColors.secondary.withOpacity(0.05),
-            CustomColors.secondary.withOpacity(0.02),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: CustomColors.secondary.withOpacity(0.1),
-          width: 1.5,
-        ),
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: CustomColors.secondary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.receipt_long_rounded,
-                  color: CustomColors.secondary,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                "Booking Summary",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: CustomColors.secondary,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          _buildPriceRow(
-            "Base Charge",
-            "₹${details.perHourCharge}/hr",
-            Icons.currency_rupee_rounded,
-          ),
-          const SizedBox(height: 10),
-          _buildPriceRow(
-            "Duration",
-            "${details.duration} Hours",
-            Icons.timer_rounded,
-          ),
-          const Divider(height: 24, color: CustomColors.secondary),
-          _buildPriceRow(
-            "Total Amount",
-            "₹${details.totalAmount}",
-            Icons.payments_rounded,
-            isTotal: true,
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildPriceRow(String label, String value, IconData icon,
-      {bool isTotal = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            Icon(
-              icon,
-              color: isTotal ? CustomColors.secondary : Colors.grey.shade600,
-              size: isTotal ? 18 : 16,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: isTotal ? 16 : 14,
-                fontWeight: isTotal ? FontWeight.w700 : FontWeight.w500,
-                color:
-                isTotal ? CustomColors.secondary : Colors.grey.shade700,
-              ),
-            ),
-          ],
-        ),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: isTotal ? 20 : 15,
-            fontWeight: isTotal ? FontWeight.w800 : FontWeight.w600,
-            color: isTotal ? CustomColors.secondary : Colors.grey.shade800,
-          ),
-        ),
-      ],
-    );
-  }
+
+
 }

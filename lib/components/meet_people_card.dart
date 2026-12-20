@@ -1,5 +1,6 @@
 import 'package:bayitouser/components/custom_gradient_button.dart';
 import 'package:bayitouser/models/responseModels/booking_response_model.dart';
+import 'package:bayitouser/models/responseModels/table_response_model.dart';
 import 'package:bayitouser/utils/auth_utils.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ class MeetPeopleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(10),
@@ -128,7 +130,9 @@ class MeetPeopleCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                if(booking?.outletId?.verified == true) Image.asset("assets/images/verified.png",width: 20,height: 20,)
+                if(booking?.outletId?.verified == true) Image.asset("assets/images/verified.png",width: 20,height: 20,),
+                if(booking?.tableId?.vip == true)  Image.asset("assets/images/VIP.png",width: 70,height: 30,),
+                if(booking?.tableId?.party99 == true)  Image.asset("assets/images/part99_tag.png",width: 70,height: 30,),
               ],
             ),
             Text(

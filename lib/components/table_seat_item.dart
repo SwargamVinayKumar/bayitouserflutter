@@ -599,7 +599,7 @@ Widget buildSectionHeader(String title, IconData icon) {
 }
 
 
-Widget buildPriceSummary(AvailabilityBookingDetails? details) {
+Widget buildPriceSummary(BookingAvailabilityData? details) {
   return Container(
     padding: const EdgeInsets.all(20),
     decoration: BoxDecoration(
@@ -646,26 +646,26 @@ Widget buildPriceSummary(AvailabilityBookingDetails? details) {
         ),
         const SizedBox(height: 16),
         buildPriceRow(
-          "Base Charge",
-          "₹${details?.perHourCharge}/hr",
+          details?.table?.party99 == true ? "Party package charges" : "Base Charge",
+          "₹${details?.bookingDetails?.perHourCharge}/hr",
           Icons.currency_rupee_rounded,
         ),
         const SizedBox(height: 10),
-        buildPriceRow(
+        if(details?.bookingDetails?.professionalCharge >0) buildPriceRow(
           "Professional Charges",
-          "₹${details?.professionalCharge}/hr",
+          "₹${details?.bookingDetails?.professionalCharge}/hr",
           Icons.currency_rupee_rounded,
         ),
         const SizedBox(height: 10),
         buildPriceRow(
           "Duration",
-          "${details?.duration} Hours",
+          "${details?.bookingDetails?.duration} Hours",
           Icons.timer_rounded,
         ),
         const Divider(height: 24, color: CustomColors.secondary),
         buildPriceRow(
           "Total Amount",
-          "₹${details?.totalAmount}",
+          "₹${details?.bookingDetails?.totalAmount}",
           Icons.payments_rounded,
           isTotal: true,
         ),
@@ -973,8 +973,8 @@ Widget buildOutletInfo(OutletModel? outletModel) {
         ),
       ),
       const SizedBox(height: 20),
-      Text(
-        "Highlights",
+      const Text(
+        "Amenities",
         style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w700,

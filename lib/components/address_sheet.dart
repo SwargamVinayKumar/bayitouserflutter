@@ -141,7 +141,7 @@ class _AddressSheetState extends State<AddressSheet> {
                       return;
                     }
                     
-                    authViewModel.registerUser();
+                    authViewModel.registerUser(false);
                   },
                 ),
               );

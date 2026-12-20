@@ -220,7 +220,7 @@ class _ProfessionalBookTablePageState extends State<ProfessionalBookTablePage> {
               if (data.data?.available == true && data.data?.bookingDetails != null) {
                 return Column(
                   children: [
-                    buildPriceSummary(data.data!.bookingDetails!),
+                    buildPriceSummary(data.data),
                     const SizedBox(height: 24),
 
                     Obx(() => CustomGradientButton(

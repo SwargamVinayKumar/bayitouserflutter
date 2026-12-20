@@ -74,8 +74,18 @@ class AuthViewModel extends GetxController {
   final perHourController = TextEditingController();
 
   final gender = "Male".obs;
+  final userType = "user".obs;
+  final designationSearchQuery = "".obs;
+  final designationSearchController = TextEditingController();
   final selectedDesignations = <String>[].obs;
   final designationsList = <DesignationModel>[].obs;
+
+  List<DesignationModel> get filteredDesignations {
+    if (designationSearchQuery.value.isEmpty) {
+      return designationsList;
+    }
+    return designationsList.where((d) => (d.name ?? "").toLowerCase().contains(designationSearchQuery.value.toLowerCase())).toList();
+  }
 
   final profilePic = Rxn<File>();
   final profilePicUrl = "".obs;
@@ -580,19 +590,20 @@ class AuthViewModel extends GetxController {
     }
   }
 
-  Future<void> registerUser() async {
+  Future<void> registerUser(bool fromUpdate) async {
     try {
       registerUserObserver.value = ApiResult.loading("loading");
 
       final request = RegisterUserRequestModel(
+        type: userType.value,
         name: fullNameController.text,
         dob: dobController.text,
         gender: gender.value,
         referralCode: referralCodeController.text,
-        designations: selectedDesignations.toList(),
-        charges: RegisterChargesRequestModel(
-          perHour: int.tryParse(perHourController.text) ?? 0,
-        ),
+        designations: userType.value == "professional" ? selectedDesignations.toList() : [],
+        charges: userType.value == "professional"
+            ? RegisterChargesRequestModel(perHour: int.tryParse(perHourController.text) ?? 0)
+            : null,
         location: RegisterLocationModel(
           address1: address1Controller.text,
           address2: address2Controller.text,
@@ -611,9 +622,17 @@ class AuthViewModel extends GetxController {
         final data = SignInResponseModel.fromJson(body);
         if (data.status == 1) {
           registerUserObserver.value = ApiResult.success(data);
-          final page = data.data?.page;
-          preferenceManager.setValue("page", page ?? "");
-          AuthUtils.navigateFromPageName(page);
+
+          if(fromUpdate == true){
+            Get.close(1);
+            Get.showCustomSnackBar(title: 'Success', message: "Profile updated successfully");
+          }
+          else{
+            final page = data.data?.page;
+            preferenceManager.setValue("page", page ?? "");
+            AuthUtils.navigateFromPageName(page);
+          }
+
         } else {
           registerUserObserver.value = ApiResult.error(data.message ?? "");
           Get.showCustomSnackBar(title: 'Failed', message: data.message ?? '');

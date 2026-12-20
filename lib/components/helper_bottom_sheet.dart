@@ -36,7 +36,7 @@ class HelperBottomSheet extends StatelessWidget {
               const SizedBox(height: 20),
               SizedBox(height: 150,width: 150,child: Image.asset(assetImage ?? "assets/images/no_data_founded.png")),
               const SizedBox(height: 10),
-              Text(title ?? "",textAlign: TextAlign.center,style: const TextStyle(fontWeight: FontWeight.w800,fontSize: 18,color: CustomColors.primary),),
+              Text(title ?? "",textAlign: TextAlign.center,style: const TextStyle(fontWeight: FontWeight.w800,fontSize: 18,color: CustomColors.secondary),),
               const SizedBox(height: 10),
               Text(message ?? "",textAlign: TextAlign.center,style: const TextStyle(fontWeight: FontWeight.w600,fontSize: 16,color: CustomColors.darkGray),),
               if(forNotifyMe == true) Obx(() {

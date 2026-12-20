@@ -228,8 +228,8 @@ class OutletDetailsPage extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 24),
-                                  Text(
-                                    "Highlights",
+                                  const Text(
+                                    "Amenities",
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w700,
