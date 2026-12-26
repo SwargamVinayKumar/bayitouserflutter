@@ -3,6 +3,7 @@ import 'package:bayitouser/view_models/auth_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'star_view_model.dart';
 import '../api/api_provider.dart';
 import '../api/api_result.dart';
 import '../api/end_points.dart';
@@ -431,6 +432,21 @@ class OutletViewModel extends GetxController {
     }
   }
 
+  // Bayito Star: backend adds { star: { counted, nextTier, justUnlocked } } after a table rating
+  String _starMessage(dynamic body) {
+    try {
+      if (Get.isRegistered<StarViewModel>()) Get.find<StarViewModel>().fetch(silent: true);
+      final star = body is Map ? body['star'] : null;
+      if (star is! Map) return "";
+      if (star['justUnlocked'] != null) return "\n\n⭐ You unlocked ${star['justUnlocked']}! Claim your vouchers in the Bayito Star tab.";
+      final next = star['nextTier'];
+      if (next is Map) return "\n\n⭐ ${star['counted']} stories · ${next['storiesLeft']} more to ${next['name']}";
+      return "\n\n⭐ ${star['counted']} stories counted";
+    } catch (_) {
+      return "";
+    }
+  }
+
   Future<void> addRatingAndReview(RatingReviewRequestModel request,BuildContext context) async {
     try{
       addRatingAndReviewObserver.value = ApiResult.loading("");
@@ -452,7 +468,7 @@ class OutletViewModel extends GetxController {
             builder: (context) {
               return HelperBottomSheet(assetImage: "assets/images/congratulations.png",title:"Thank You For Feedback",
                   authViewModel: authViewModel,
-                  message: "Your Rating Submitted Successfully"
+                  message: "Your Rating Submitted Successfully${_starMessage(body)}"
                   ,btn1Txt: "Done", btn1Click: () {
                     Get.back();
                   });

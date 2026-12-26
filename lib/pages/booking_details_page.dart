@@ -134,6 +134,7 @@ class _BookingDetailsPageState extends State<BookingDetailsPage> {
                       ratingAndReviewModel: booking.tableId?.topRated,
                       isSelected: true,
                       onTap: (){},
+                      giveRatingBtn:true,
                       onViewRating: () {
                         Get.to(() => RatingReviewsPage(rating: booking.tableId?.rating, categoryRating: booking.tableId?.categoryRating,tableId: booking.tableId?.id ?? "",));
                       },

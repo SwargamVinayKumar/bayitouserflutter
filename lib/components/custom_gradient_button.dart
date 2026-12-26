@@ -12,6 +12,7 @@ class CustomGradientButton extends StatelessWidget {
   final double fontSize;
   final FontWeight fontWeight;
   final Color? btnColor;
+  final Color? textColor;
   final bool? loading;
 
   const CustomGradientButton({
@@ -24,6 +25,7 @@ class CustomGradientButton extends StatelessWidget {
     this.fontSize = 14,
     this.fontWeight = FontWeight.w700,
     this.btnColor = CustomColors.secondary,
+    this.textColor = CustomColors.white,
     this.loading = false
   });
   @override
@@ -54,7 +56,7 @@ class CustomGradientButton extends StatelessWidget {
               style: TextStyle(
                 fontSize: fontSize,
                 fontWeight: fontWeight,
-                color: CustomColors.white,
+                color: textColor,
               )
             ),
           ),

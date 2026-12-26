@@ -1,5 +1,9 @@
 import 'package:bayitouser/pages/favorite_page.dart';
 import 'package:bayitouser/pages/profile_page.dart';
+import 'package:bayitouser/pages/bayito_star_page.dart';
+import 'package:bayitouser/view_models/star_view_model.dart';
+import 'package:bayitouser/view_models/auth_view_model.dart';
+import 'package:get/get.dart';
 import 'package:bayitouser/pages/reservation_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +22,7 @@ class _MainPageState extends State<MainPage> {
   dynamic _selectedPageIndex;
   late List<Widget> _pages;
   late PageController _pageController;
+  final StarViewModel _starViewModel = Get.put(StarViewModel());
 
   @override
   void initState() {
@@ -28,9 +33,14 @@ class _MainPageState extends State<MainPage> {
       HomePage(),
       const ReservationPage(showBackArrow: false),
       FavoritePage(),
+      const BayitoStarPage(),
       const ProfilePage(),
     ];
     _pageController = PageController(initialPage: _selectedPageIndex);
+    // load Bayito Star early so the tab badge shows levels ready to claim / new codes
+    if (Get.isRegistered<AuthViewModel>() && Get.find<AuthViewModel>().userAuthenticated.value) {
+      _starViewModel.fetch(silent: true);
+    }
   }
 
   Future<bool> _onWillPop() async {
@@ -70,6 +80,7 @@ class _MainPageState extends State<MainPage> {
   }
 
   void _onItemTapped(int index) {
+    if (index == 3) _starViewModel.fetch(silent: true);
     setState(() {
       _selectedIndex = index;
       _pageController.jumpToPage(_selectedIndex);
@@ -133,7 +144,25 @@ class _MainPageState extends State<MainPage> {
               label: 'Favourites',
             ),
             BottomNavigationBarItem(
-              icon: _selectedIndex == 3
+              icon: Obx(() {
+                final count = _starViewModel.badgeCount;
+                final icon = Icon(
+                  _selectedIndex == 3 ? Icons.star_rounded : Icons.star_outline_rounded,
+                  size: 30,
+                  color: _selectedIndex == 3 ? CustomColors.orange : null,
+                );
+                if (count <= 0) return icon;
+                return Badge(
+                  label: Text('$count', style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800)),
+                  backgroundColor: CustomColors.orange,
+                  textColor: CustomColors.secondary,
+                  child: icon,
+                );
+              }),
+              label: 'Bayito Star',
+            ),
+            BottomNavigationBarItem(
+              icon: _selectedIndex == 4
                   ? const Icon(Icons.person,size: 30,)
                   : const Icon(Icons.person_outline,size: 30),
               label: 'Profile',

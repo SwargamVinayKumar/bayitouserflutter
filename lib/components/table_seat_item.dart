@@ -1,5 +1,7 @@
+import 'package:bayitouser/components/custom_action_button.dart';
 import 'package:bayitouser/components/custom_network_image.dart';
 import 'package:bayitouser/components/image_carousel_component.dart';
+import 'package:bayitouser/components/primary_button.dart';
 import 'package:bayitouser/utils/app_styles.dart';
 import 'package:bayitouser/utils/custom_color.dart';
 import 'package:bayitouser/view_models/booking_view_model.dart';
@@ -24,6 +26,7 @@ class TableItemWidgetPrime extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
   final VoidCallback onViewRating;
+  final bool? giveRatingBtn;
   final bool? showRating;
 
   const TableItemWidgetPrime({
@@ -34,6 +37,7 @@ class TableItemWidgetPrime extends StatelessWidget {
     required this.onTap,
     required this.onViewRating,
     this.showRating = true,
+    this.giveRatingBtn = false,
   });
 
   static const List<Map<String, dynamic>> _categories = [
@@ -379,6 +383,10 @@ class TableItemWidgetPrime extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            if(giveRatingBtn == true) Padding(
+              padding: const EdgeInsets.all(20),
+              child: CustomGradientButton(onTap: onViewRating, title: 'Give Rating',btnColor: CustomColors.white,textColor:CustomColors.secondary),
             ),
           ],
         ),

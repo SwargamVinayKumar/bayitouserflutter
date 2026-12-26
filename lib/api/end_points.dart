@@ -57,4 +57,12 @@ class EndPoints {
   static const withdrawAmount = "withdrawAmount";
   static const fetchTransactions = "fetchTransactions";
 
+  // Bayito Star
+  static const fetchBayitoStar = "fetchBayitoStar";
+  static const fetchStarStories = "fetchStarStories";
+  static const claimStarTier = "claimStarTier";
+  static const claimTargetedVoucher = "claimTargetedVoucher";
+  static const fetchMyVouchers = "fetchMyVouchers";
+  static const markVoucherSeen = "markVoucherSeen";
+
 }

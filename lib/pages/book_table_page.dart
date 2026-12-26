@@ -109,9 +109,9 @@ class _BookTablePageState extends State<BookTablePage>
     final now = DateTime.now();
     final selectedDate = bookingViewModel.selectedDate.value;
     bool isToday = selectedDate.year == now.year &&
-                   selectedDate.month == now.month &&
-                   selectedDate.day == now.day;
-                   
+        selectedDate.month == now.month &&
+        selectedDate.day == now.day;
+
     final timeSlots = _getAvailableTimeSlotsForDate(selectedDate);
     bookingViewModel.sortedTimeSlots.value = timeSlots;
     if (timeSlots.isEmpty) {
@@ -124,7 +124,7 @@ class _BookTablePageState extends State<BookTablePage>
       if (now.minute > 0) {
         minAllowedHour = now.hour + 1;
       }
-      
+
       int targetIndex = 0;
       for (int i = 0; i < timeSlots.length; i++) {
         final parsedDate = DateFormat("hh:mm a").parse(timeSlots[i]);
@@ -432,9 +432,9 @@ class _BookTablePageState extends State<BookTablePage>
 
             final now = DateTime.now();
             bool isToday = selectedDate.year == now.year &&
-                           selectedDate.month == now.month &&
-                           selectedDate.day == now.day;
-            
+                selectedDate.month == now.month &&
+                selectedDate.day == now.day;
+
             final parsedDate = DateFormat("hh:mm a").parse(timeSlots[index]);
             int slotHour = parsedDate.hour;
             int minAllowedHour = now.hour;
@@ -453,8 +453,8 @@ class _BookTablePageState extends State<BookTablePage>
                   onTap: isDisabled
                       ? null
                       : () {
-                          bookingViewModel.selectedTimeIndex.value = index;
-                        },
+                    bookingViewModel.selectedTimeIndex.value = index;
+                  },
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 250),
                     curve: Curves.easeInOut,
@@ -476,8 +476,8 @@ class _BookTablePageState extends State<BookTablePage>
                         color: isDisabled
                             ? Colors.grey.shade300
                             : (isSelected
-                                ? CustomColors.secondary
-                                : Colors.grey.shade200),
+                            ? CustomColors.secondary
+                            : Colors.grey.shade200),
                         width: isSelected ? 1.5 : 1,
                       ),
                       boxShadow: isSelected
@@ -592,7 +592,7 @@ class _BookTablePageState extends State<BookTablePage>
       return bookingViewModel.fetchTablesObserver.value.when(
         init: () => const SizedBox.shrink(),
         errorData: (e) => const SizedBox.shrink(),
-          loadingData: (e) => const SizedBox.shrink(),
+        loadingData: (e) => const SizedBox.shrink(),
         loading: (msg) => Center(
           child: Column(
             children: [
@@ -652,13 +652,13 @@ class _BookTablePageState extends State<BookTablePage>
               ),
               const SizedBox(height: 14),
               Obx(() => Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: bookingViewModel.selectedTable.value?.amenities?.map((ameniny) => OutletDetailCard(
-                    title: ameniny.name ?? "",
-                    isChip: true,
-                  )).toList() ?? [],
-                ),
+                spacing: 10,
+                runSpacing: 10,
+                children: bookingViewModel.selectedTable.value?.amenities?.map((ameniny) => OutletDetailCard(
+                  title: ameniny.name ?? "",
+                  isChip: true,
+                )).toList() ?? [],
+              ),
               ),
             ],
           );
@@ -880,26 +880,26 @@ class _BookTablePageState extends State<BookTablePage>
                     CustomGradientButton(
                         height: 56,
                         fontSize: 18,
-                      title: "Check Availability",
-                      onTap: () {
-                        if(authViewModel.userAuthenticated.value == false){
-                          showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true, // allows full height scroll
-                            shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-                            ),
-                            builder: (context) {
-                              return  EmptyDataViewWithButton(onClick: (){
-                                Get.offAll(() => const SignInPage());
-                              });
-                            },
-                          );
-                        }
+                        title: "Check Availability",
+                        onTap: () {
+                          if(authViewModel.userAuthenticated.value == false){
+                            showModalBottomSheet(
+                              context: context,
+                              isScrollControlled: true, // allows full height scroll
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                              ),
+                              builder: (context) {
+                                return  EmptyDataViewWithButton(onClick: (){
+                                  Get.offAll(() => const SignInPage());
+                                });
+                              },
+                            );
+                          }
                           else{
                             bookingViewModel.checkAvailability(widget.outletModel!.id!, null);
                           }
-                      }
+                        }
                     )
                   ],
                 );
@@ -911,31 +911,31 @@ class _BookTablePageState extends State<BookTablePage>
                   if(error?.data?.seats != null) _buildSeatSection(error?.data?.seats),
                   const SizedBox(height: 24),
                   CustomGradientButton(
-              title: "Check Availability",
-              onTap: () {
-              if(authViewModel.userAuthenticated.value == false){
-              showModalBottomSheet(
-              context: context,
-              isScrollControlled: true, // allows full height scroll
-              shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-              ),
-              builder: (context) {
-              return  EmptyDataViewWithButton(onClick: (){
-              Get.offAll(() => const SignInPage());
-              });
-              },
-              );
-              }
-              else{
-              bookingViewModel.checkAvailability(
-              widget.outletModel!.id!, null);
-              }
-              }
-              ,
-              height: 56,
-              fontSize: 18,
-              )
+                    title: "Check Availability",
+                    onTap: () {
+                      if(authViewModel.userAuthenticated.value == false){
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true, // allows full height scroll
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                          ),
+                          builder: (context) {
+                            return  EmptyDataViewWithButton(onClick: (){
+                              Get.offAll(() => const SignInPage());
+                            });
+                          },
+                        );
+                      }
+                      else{
+                        bookingViewModel.checkAvailability(
+                            widget.outletModel!.id!, null);
+                      }
+                    }
+                    ,
+                    height: 56,
+                    fontSize: 18,
+                  )
                 ],
               );
             },
@@ -994,7 +994,7 @@ class _BookTablePageState extends State<BookTablePage>
                         widget.outletModel!.id!, null);
                   }
                 }
-                    ,
+                ,
                 height: 56,
                 fontSize: 18,
               );
@@ -1004,8 +1004,5 @@ class _BookTablePageState extends State<BookTablePage>
       );
     });
   }
-
-
-
 
 }
