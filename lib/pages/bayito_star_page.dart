@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -19,10 +22,17 @@ class BayitoStarPage extends StatefulWidget {
   State<BayitoStarPage> createState() => _BayitoStarPageState();
 }
 
-class _BayitoStarPageState extends State<BayitoStarPage> {
+class _BayitoStarPageState extends State<BayitoStarPage> with TickerProviderStateMixin {
   final authViewModel = Get.put(AuthViewModel());
   final starViewModel = Get.put(StarViewModel());
   Worker? _authWorker;
+
+  late final AnimationController _spin = AnimationController(vsync: this, duration: const Duration(seconds: 14))..repeat();
+  late final AnimationController _twinkle = AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat();
+  final _seeds = List.generate(16, (i) {
+    final r = math.Random(i * 7 + 3);
+    return Offset(r.nextDouble(), r.nextDouble());
+  });
 
   @override
   void initState() {
@@ -35,6 +45,8 @@ class _BayitoStarPageState extends State<BayitoStarPage> {
 
   @override
   void dispose() {
+    _spin.dispose();
+    _twinkle.dispose();
     _authWorker?.dispose();
     super.dispose();
   }
@@ -202,107 +214,113 @@ class _BayitoStarPageState extends State<BayitoStarPage> {
   // ───────────── build ─────────────
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8F7),
+      backgroundColor: CustomColors.darkBlack,
       body: SafeArea(
-        child: Obx(() {
-          if (!authViewModel.userAuthenticated.value) {
-            return Center(
-              child: EmptyDataViewWithButton(
-                title: 'Become a Bayito Star',
-                message: 'Sign in to rate tables and earn gift vouchers.',
-                onClick: () => Get.offAll(() => const SignInPage()),
-              ),
-            );
-          }
-          final d = starViewModel.data.value;
-          if (d == null) {
-            if (starViewModel.error.value.isNotEmpty && !starViewModel.loading.value) {
-              return _errorView(starViewModel.error.value);
-            }
-            return const Center(child: CircularProgressIndicator(color: CustomColors.secondary));
-          }
-          return RefreshIndicator(
-            color: CustomColors.secondary,
-            onRefresh: () => starViewModel.fetch(silent: true),
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverToBoxAdapter(child: _header(d)),
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  sliver: SliverToBoxAdapter(child: StarHero(data: d, onStoriesTap: _openStories)),
-                ),
-                if (!d.enabled)
-                  SliverToBoxAdapter(
-                    child: Container(
-                      margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(color: CustomColors.orange.withOpacity(0.12), borderRadius: BorderRadius.circular(14)),
-                      child: const Text('Rewards are paused for a short while. Keep posting stories — your progress is saved.',
-                          style: TextStyle(color: Color(0xFF8A4507), fontSize: 13, fontWeight: FontWeight.w600)),
-                    ),
+        child: Stack(
+          children: [
+            Positioned.fill(child: AnimatedBuilder(animation: _twinkle, builder: (_, __) => CustomPaint(painter: SparklePainter(_twinkle.value, _seeds)))),
+            Obx(() {
+              if (!authViewModel.userAuthenticated.value) {
+                return Center(
+                  child: EmptyDataViewWithButton(
+                    title: 'Become a Bayito Star',
+                    message: 'Sign in to rate tables and earn gift vouchers.',
+                    onClick: () => Get.offAll(() => const SignInPage()),
                   ),
-                if (d.offers.isNotEmpty) ...[
-                  _section('Gifts for you', '${d.offers.length} waiting'),
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: 228,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.only(left: 16, right: 4, bottom: 8),
-                        scrollDirection: Axis.horizontal,
-                        itemCount: d.offers.length,
-                        itemBuilder: (_, i) => Obx(() => OfferCard(
-                              offer: d.offers[i],
-                              busy: starViewModel.busyKey.value == d.offers[i].id,
-                              onClaim: () => _claimOffer(d, d.offers[i]),
+                );
+              }
+              final d = starViewModel.data.value;
+              if (d == null) {
+                if (starViewModel.error.value.isNotEmpty && !starViewModel.loading.value) {
+                  return _errorView(starViewModel.error.value);
+                }
+                return const Center(child: CircularProgressIndicator(color: CustomColors.secondary));
+              }
+              return RefreshIndicator(
+                color: CustomColors.secondary,
+                onRefresh: () => starViewModel.fetch(silent: true),
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(child: _header(d)),
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      sliver: SliverToBoxAdapter(child: StarHero(data: d, onStoriesTap: _openStories)),
+                    ),
+                    if (!d.enabled)
+                      SliverToBoxAdapter(
+                        child: Container(
+                          margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(color: CustomColors.orange.withOpacity(0.12), borderRadius: BorderRadius.circular(14)),
+                          child: const Text('Rewards are paused for a short while. Keep posting stories — your progress is saved.',
+                              style: TextStyle(color: Color(0xFF8A4507), fontSize: 13, fontWeight: FontWeight.w600)),
+                        ),
+                      ),
+                    if (d.offers.isNotEmpty) ...[
+                      _section('Gifts for you', '${d.offers.length} waiting'),
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: 228,
+                          child: ListView.builder(
+                            padding: const EdgeInsets.only(left: 16, right: 4, bottom: 8),
+                            scrollDirection: Axis.horizontal,
+                            itemCount: d.offers.length,
+                            itemBuilder: (_, i) => Obx(() => OfferCard(
+                                  offer: d.offers[i],
+                                  busy: starViewModel.busyKey.value == d.offers[i].id,
+                                  onClaim: () => _claimOffer(d, d.offers[i]),
+                                )),
+                          ),
+                        ),
+                      ),
+                    ],
+                    _section('Your journey', '${d.counted} ${d.counted == 1 ? 'story' : 'stories'}'),
+                    SliverPadding(
+                      padding: const EdgeInsets.only(left: 8, right: 16),
+                      sliver: SliverToBoxAdapter(
+                        child: Obx(() => TierJourney(
+                              tiers: d.tiers,
+                              counted: d.counted,
+                              busyKey: starViewModel.busyKey.value,
+                              onTap: (t) => _onTierTap(d, t),
                             )),
                       ),
                     ),
-                  ),
-                ],
-                _section('Your journey', '${d.counted} ${d.counted == 1 ? 'story' : 'stories'}'),
-                SliverPadding(
-                  padding: const EdgeInsets.only(left: 8, right: 16),
-                  sliver: SliverToBoxAdapter(
-                    child: Obx(() => TierJourney(
-                          tiers: d.tiers,
-                          counted: d.counted,
-                          busyKey: starViewModel.busyKey.value,
-                          onTap: (t) => _onTierTap(d, t),
-                        )),
-                  ),
-                ),
-                SliverToBoxAdapter(child: _earnCard()),
-                _section('My vouchers', d.vouchers.isEmpty ? '' : '${d.vouchers.length}'),
-                if (d.vouchers.isEmpty)
-                  SliverToBoxAdapter(child: _emptyVouchers())
-                else
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    sliver: SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (_, i) {
-                          final v = d.vouchers[i];
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: VoucherTicket(
-                              voucher: v,
-                              brand: _brand(d, v.brandKey),
-                              onReveal: () => starViewModel.markSeen(v.id),
-                              onOpenLink: _openLink,
-                            ),
-                          );
-                        },
-                        childCount: d.vouchers.length,
+                    SliverToBoxAdapter(child: _earnCard()),
+                    _section('My vouchers', d.vouchers.isEmpty ? '' : '${d.vouchers.length}'),
+                    if (d.vouchers.isEmpty)
+                      SliverToBoxAdapter(child: _emptyVouchers())
+                    else
+                      SliverPadding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        sliver: SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (_, i) {
+                              final v = d.vouchers[i];
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: VoucherTicket(
+                                  voucher: v,
+                                  brand: _brand(d, v.brandKey),
+                                  onReveal: () => starViewModel.markSeen(v.id),
+                                  onOpenLink: _openLink,
+                                ),
+                              );
+                            },
+                            childCount: d.vouchers.length,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                const SliverToBoxAdapter(child: SizedBox(height: 32)),
-              ],
-            ),
-          );
-        }),
+                    const SliverToBoxAdapter(child: SizedBox(height: 32)),
+                  ],
+                ),
+              );
+            }),
+          ],
+        ),
       ),
     );
   }
@@ -313,18 +331,18 @@ class _BayitoStarPageState extends State<BayitoStarPage> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Text(d.title, style: const TextStyle(color: CustomColors.secondary, fontSize: 24, fontWeight: FontWeight.w800)),
+                Text(d.title, style: const TextStyle(color: CustomColors.white, fontSize: 24, fontWeight: FontWeight.w800)),
                 const SizedBox(width: 6),
                 const Icon(Icons.star_rounded, color: CustomColors.orange, size: 26),
               ]),
               if (d.subtitle.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: Text(d.subtitle, style: const TextStyle(color: CustomColors.midGray, fontSize: 12.5, height: 1.3)),
+                  child: Text(d.subtitle, style:  TextStyle(color: CustomColors.white.withOpacity(0.5), fontSize: 12.5, height: 1.3)),
                 ),
             ]),
           ),
-          IconButton(onPressed: () => _showHowItWorks(d), icon: const Icon(Icons.info_outline_rounded, color: CustomColors.secondary)),
+          IconButton(onPressed: () => _showHowItWorks(d), icon:  Icon(Icons.info_outline_rounded, color: CustomColors.white.withOpacity(0.5))),
         ]),
       );
 
@@ -332,9 +350,9 @@ class _BayitoStarPageState extends State<BayitoStarPage> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
           child: Row(children: [
-            Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CustomColors.secondary)),
+            Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CustomColors.white)),
             const Spacer(),
-            if (trailing.isNotEmpty) Text(trailing, style: const TextStyle(fontSize: 12, color: CustomColors.midGray, fontWeight: FontWeight.w600)),
+            if (trailing.isNotEmpty) Text(trailing, style: const TextStyle(fontSize: 12, color: CustomColors.white, fontWeight: FontWeight.w600)),
           ]),
         ),
       );

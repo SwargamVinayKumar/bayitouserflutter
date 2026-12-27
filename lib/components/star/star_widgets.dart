@@ -59,10 +59,10 @@ class _StarPainter extends CustomPainter {
 }
 
 // twinkling background stars for the hero card
-class _SparklePainter extends CustomPainter {
+class SparklePainter extends CustomPainter {
   final double t;
   final List<Offset> seeds;
-  _SparklePainter(this.t, this.seeds);
+  SparklePainter(this.t, this.seeds);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -79,7 +79,7 @@ class _SparklePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SparklePainter old) => old.t != t;
+  bool shouldRepaint(covariant SparklePainter old) => old.t != t;
 }
 
 class _RingPainter extends CustomPainter {
@@ -164,7 +164,7 @@ class _StarHeroState extends State<StarHero> with TickerProviderStateMixin {
               ),
             ),
           ),
-          Positioned.fill(child: AnimatedBuilder(animation: _twinkle, builder: (_, __) => CustomPaint(painter: _SparklePainter(_twinkle.value, _seeds)))),
+          Positioned.fill(child: AnimatedBuilder(animation: _twinkle, builder: (_, __) => CustomPaint(painter: SparklePainter(_twinkle.value, _seeds)))),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -364,7 +364,7 @@ class _TierNodeState extends State<_TierNode> with SingleTickerProviderStateMixi
                 ),
               ]),
             ),
-            Expanded(child: Container(width: 3, color: widget.isLast ? Colors.transparent : (widget.lineFilled ? t.color.withOpacity(0.5) : CustomColors.gray))),
+            Expanded(child: Container(width: 3, color: widget.isLast ? Colors.transparent : (widget.lineFilled ? t.color.withOpacity(0.5) : CustomColors.white.withOpacity(0.5)))),
           ]),
         ),
         const SizedBox(width: 8),
